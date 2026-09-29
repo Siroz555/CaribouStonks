@@ -1,6 +1,6 @@
 package fr.siroz.cariboustonks.platform.rendering.world;
 
-import fr.siroz.cariboustonks.util.render.RenderUtils;
+import fr.siroz.cariboustonks.util.render.RenderUtil;
 import java.util.List;
 import net.minecraft.client.renderer.feature.submit.SubmitNode;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -28,6 +28,6 @@ public interface SubmitFactory<S> {
 	 */
 	@Deprecated
 	static <S> SubmitFactory<S> resolve(SubmitFactory<S> vulkanFactory, SubmitFactory<S> openGlFactory) {
-		return RenderUtils.isVulkanBackend() ? vulkanFactory : openGlFactory;
+		return RenderUtil.isVulkanBackend() ? vulkanFactory : openGlFactory;
 	}
 }
