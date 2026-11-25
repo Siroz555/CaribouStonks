@@ -23,6 +23,9 @@ public class UIAndVisualsConfig {
 	public boolean storagePreview = false;
 
 	@SerialEntry
+	public QuickNavigation quickNavigation = new QuickNavigation();
+
+	@SerialEntry
 	public ChatPrompt chatPrompt = new ChatPrompt();
 
 	@SerialEntry
@@ -60,6 +63,12 @@ public class UIAndVisualsConfig {
 
 	@SerialEntry
 	public DayHud dayHud = new DayHud();
+
+	public static class QuickNavigation {
+
+		@SerialEntry
+		public boolean enabled = false;
+	}
 
 	public static class ChatPrompt {
 

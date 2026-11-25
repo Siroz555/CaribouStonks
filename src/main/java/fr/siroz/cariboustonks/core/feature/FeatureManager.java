@@ -75,6 +75,7 @@ import fr.siroz.cariboustonks.features.ui.hud.DayHud;
 import fr.siroz.cariboustonks.features.ui.hud.FpsHud;
 import fr.siroz.cariboustonks.features.ui.hud.PingHud;
 import fr.siroz.cariboustonks.features.ui.hud.TpsHud;
+import fr.siroz.cariboustonks.features.ui.navigation.QuickNavigationFeature;
 import fr.siroz.cariboustonks.features.ui.tracking.MobTrackingFeature;
 import fr.siroz.cariboustonks.features.vanilla.HideStatusEffectsFeature;
 import fr.siroz.cariboustonks.features.vanilla.MuteVanillaSoundFeature;
@@ -166,6 +167,7 @@ public final class FeatureManager {
 		registerFeature(new ItemValueTooltipFeature(4));
 		registerFeature(new CopyLowestBinFeature());
 		// UI
+		registerFeature(new QuickNavigationFeature());
 		registerFeature(new StoragePreviewFeature());
 		registerFeature(new DeployableFeature());
 		registerFeature(new MobTrackingFeature());

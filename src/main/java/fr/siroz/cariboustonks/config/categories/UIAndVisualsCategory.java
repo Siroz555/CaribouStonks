@@ -13,8 +13,10 @@ import fr.siroz.cariboustonks.config.Config;
 import fr.siroz.cariboustonks.core.module.waypoint.Waypoint;
 import fr.siroz.cariboustonks.core.skyblock.data.hypixel.bazaar.BazaarPriceType;
 import fr.siroz.cariboustonks.platform.context.PlayerContext;
+import fr.siroz.cariboustonks.platform.context.WorldContext;
 import fr.siroz.cariboustonks.screens.HudConfigScreen;
 import fr.siroz.cariboustonks.screens.mobtracking.MobTrackingScreen;
+import fr.siroz.cariboustonks.screens.quicknavigation.QuickNavigationScreen;
 import fr.siroz.cariboustonks.util.render.AnimationUtil;
 import java.awt.Color;
 import net.minecraft.ChatFormatting;
@@ -82,6 +84,29 @@ public class UIAndVisualsCategory extends AbstractCategory {
 								() -> current.uiAndVisuals.storagePreview,
 								newValue -> current.uiAndVisuals.storagePreview = newValue)
 						.controller(this::createBooleanController)
+						.build())
+				.group(OptionGroup.createBuilder()
+						.name(Component.literal("Quick Navigation Buttons").withStyle(ChatFormatting.BOLD))
+						.description(OptionDescription.of(
+								Component.literal("Quick Navigation settings")))
+						.collapsed(false)
+						.option(Option.<Boolean>createBuilder()
+								.name(Component.literal("Enable Quick Navigation Buttons"))
+								.description(OptionDescription.of(
+										Component.literal("Displays buttons around in-game inventories that allow you to perform actions."),
+										Component.literal("Teleporting to an Island or opening another Menu, for quick navigation or access."),
+										Component.literal(SPACE + "You can use “/cariboustonks quickNavigation” for the config.").withStyle(ChatFormatting.ITALIC)))
+								.binding(defaults.uiAndVisuals.quickNavigation.enabled,
+										() -> current.uiAndVisuals.quickNavigation.enabled,
+										newValue -> current.uiAndVisuals.quickNavigation.enabled = newValue)
+								.controller(this::createBooleanController)
+								.build())
+						.option(ButtonOption.createBuilder()
+								.name(Component.literal("Quick Navigation Config"))
+								.text(Component.literal(WorldContext.isAvailable() ? "Open" : "Must be in a World!"))
+								.available(WorldContext.isAvailable())
+								.action((screen, _) -> this.openScreen(QuickNavigationScreen.create(screen)))
+								.build())
 						.build())
 				.group(OptionGroup.createBuilder()
 						.name(Component.literal("Deployable").withStyle(ChatFormatting.BOLD))

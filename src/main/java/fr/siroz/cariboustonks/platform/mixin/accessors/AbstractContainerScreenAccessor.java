@@ -16,4 +16,10 @@ public interface AbstractContainerScreenAccessor {
 
 	@Accessor("hoveredSlot")
     Slot getFocusedSlot();
+
+	@Accessor("imageHeight")
+	int getImageHeight();
+
+	@Accessor("imageWidth")
+	int getImageWidth();
 }
