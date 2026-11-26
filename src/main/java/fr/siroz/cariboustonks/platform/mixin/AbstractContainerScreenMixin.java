@@ -4,9 +4,12 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import fr.siroz.cariboustonks.CaribouStonks;
+import fr.siroz.cariboustonks.core.module.gui.Surface;
 import fr.siroz.cariboustonks.events.ClientEvents;
 import fr.siroz.cariboustonks.events.GuiEvents;
 import fr.siroz.cariboustonks.systems.ContainerOverlaySystem;
+import fr.siroz.cariboustonks.systems.SlotLabelSystem;
+import fr.siroz.cariboustonks.systems.SlotDecorationSystem;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.client.gui.Font;
@@ -45,6 +48,19 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
 	@Unique
 	private final ContainerOverlaySystem overlayManager = CaribouStonks.systems().getSystem(ContainerOverlaySystem.class);
 
+	@Unique
+	private final SlotDecorationSystem slotDecorations = CaribouStonks.systems().getSystem(SlotDecorationSystem.class);
+
+	@Unique
+	private final SlotLabelSystem slotLabels = CaribouStonks.systems().getSystem(SlotLabelSystem.class);
+
+	@Unique
+	private Surface surfaceOf(Slot slot) {
+		return this.minecraft.player != null && slot.container == this.minecraft.player.getInventory()
+				? Surface.PLAYER_INVENTORY
+				: Surface.CONTAINER;
+	}
+
 	protected AbstractContainerScreenMixin(Component title) {
 		super(title);
 	}
@@ -53,6 +69,16 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
 	@Inject(method = "extractTooltip", at = @At("HEAD"))
 	private void cariboustonks$drawContainerOverlay(CallbackInfo ci, @Local(argsOnly = true, name = "graphics") GuiGraphicsExtractor graphics) {
 		overlayManager.draw(graphics, (AbstractContainerScreen<ChestMenu>) (Object) this, this.menu.slots);
+	}
+
+	@Inject(method = "extractSlot", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;item(Lnet/minecraft/world/item/ItemStack;III)V"))
+	private void cariboustonks$decorateSlot(CallbackInfo ci, @Local(name = "graphics", argsOnly = true) GuiGraphicsExtractor graphics, @Local(name = "slot", argsOnly = true) Slot slot) {
+		slotDecorations.decorate(surfaceOf(slot), graphics, slot.x, slot.y, slot.getItem(), slot.index);
+	}
+
+	@Inject(method = "extractSlot", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;itemDecorations(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;IILjava/lang/String;)V"))
+	private void cariboustonks$drawSlotLabel(CallbackInfo ci, @Local(name = "graphics", argsOnly = true) GuiGraphicsExtractor graphics, @Local(name = "slot", argsOnly = true) Slot slot) {
+		slotLabels.drawLabel(surfaceOf(slot), graphics, slot.x, slot.y, slot.getItem(), slot.index);
 	}
 
 	@Inject(method = "keyPressed", at = @At("HEAD"))
