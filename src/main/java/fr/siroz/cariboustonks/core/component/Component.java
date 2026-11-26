@@ -21,6 +21,8 @@ import fr.siroz.cariboustonks.core.feature.Feature;
  *     <li>{@link TooltipAppenderComponent} provide tooltips appender in containers (Screen)</li>
  *     <li>{@link EntityGlowComponent} provide glowing strategies for entities</li>
  *     <li>{@link ReminderComponent} provide handlers logic for reminders</li>
+ *     <li>{@link SlotDecorationComponent} provide slot decorations in containers, inventory or hotbar</li>
+ *     <li>{@link SlotLabelComponent} provide slot labels in containers, inventory or hotbar</li>
  * </ul>
  *
  * <h2>Usage Example</h2>
@@ -54,5 +56,6 @@ public sealed interface Component permits
 		HudComponent,
 		KeybindComponent,
 		ReminderComponent,
+		SlotComponent,
 		TooltipAppenderComponent {
 }

@@ -7,6 +7,8 @@ import fr.siroz.cariboustonks.systems.GlowingSystem;
 import fr.siroz.cariboustonks.systems.HudSystem;
 import fr.siroz.cariboustonks.systems.KeyBindSystem;
 import fr.siroz.cariboustonks.systems.ReminderSystem;
+import fr.siroz.cariboustonks.systems.SlotDecorationSystem;
+import fr.siroz.cariboustonks.systems.SlotLabelSystem;
 import fr.siroz.cariboustonks.systems.TooltipAppenderSystem;
 import fr.siroz.cariboustonks.systems.WaypointSystem;
 import java.util.Map;
@@ -31,6 +33,8 @@ public final class SystemManager {
         register(new TooltipAppenderSystem());
         register(new HudSystem());
 		register(new GlowingSystem());
+		register(new SlotDecorationSystem());
+		register(new SlotLabelSystem());
 
 		ClientLifecycleEvents.CLIENT_STOPPING.register(_ -> {
 			for (System system : SYSTEM_INSTANCES.values()) {
