@@ -6,9 +6,12 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import fr.siroz.cariboustonks.CaribouStonks;
 import fr.siroz.cariboustonks.core.feature.Feature;
 import fr.siroz.cariboustonks.core.module.color.Colors;
+import fr.siroz.cariboustonks.core.module.gui.Surface;
 import fr.siroz.cariboustonks.events.EventHandler;
 import fr.siroz.cariboustonks.events.GuiEvents;
 import fr.siroz.cariboustonks.platform.context.ClientContext;
+import fr.siroz.cariboustonks.systems.SlotDecorationSystem;
+import fr.siroz.cariboustonks.systems.SlotLabelSystem;
 import fr.siroz.cariboustonks.util.DeveloperTools;
 import fr.siroz.cariboustonks.util.ItemUtil;
 import fr.siroz.cariboustonks.util.MinecraftUtil;
@@ -58,12 +61,16 @@ public class StoragePreviewFeature extends Feature {
 	private static final int STORAGE_SIZE = 27;
 
 	private final @Nullable Storage[] storages = new Storage[STORAGE_SIZE];
+	private final SlotDecorationSystem slotDecorations;
+	private final SlotLabelSystem slotLabels;
 	private final ExecutorService ioExecutor;
 
 	private @Nullable Path savePath;
 	private @Nullable String loadedProfileId;
 
 	public StoragePreviewFeature() {
+		this.slotDecorations = CaribouStonks.systems().getSystem(SlotDecorationSystem.class);
+		this.slotLabels = CaribouStonks.systems().getSystem(SlotLabelSystem.class);
 		// Un seul, pour l'ordre et les écritures non concurrentes, pas de Virtual c useless
 		this.ioExecutor = Executors.newSingleThreadExecutor(r -> {
 			Thread thread = new Thread(r, "CaribouStonks-storage-io");
@@ -128,6 +135,10 @@ public class StoragePreviewFeature extends Feature {
 			ItemStack currentStack = storage.getStack(i);
 			int itemX = x + (i - 9) % 9 * 18 + 8;
 			int itemY = y + (i - 9) / 9 * 18 + 18;
+
+			slotDecorations.decorate(Surface.PREVIEW, graphics, itemX, itemY, currentStack, i - 9);
+			slotLabels.drawLabel(Surface.PREVIEW, graphics, itemX, itemY, currentStack, i - 9);
+
 			graphics.item(currentStack, itemX, itemY);
 			graphics.itemDecorations(MINECRAFT.font, currentStack, itemX, itemY);
 		}
