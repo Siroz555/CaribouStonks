@@ -109,6 +109,33 @@ public class UIAndVisualsCategory extends AbstractCategory {
 								.build())
 						.build())
 				.group(OptionGroup.createBuilder()
+						.name(Component.literal("Item Rarity Background").withStyle(ChatFormatting.BOLD))
+						.description(OptionDescription.of(
+								Component.literal("Item Rarity Background settings")))
+						.collapsed(false)
+						.option(Option.<Boolean>createBuilder()
+								.name(Component.literal("Enable Item Rarity Background"))
+								.description(OptionDescription.of(
+										Component.literal("Displays a colored background based on the Rarity of the items.")))
+								.binding(defaults.uiAndVisuals.itemRarityBackground.enabled,
+										() -> current.uiAndVisuals.itemRarityBackground.enabled,
+										newValue -> current.uiAndVisuals.itemRarityBackground.enabled = newValue)
+								.controller(this::createBooleanController)
+								.build())
+						.option(Option.<Float>createBuilder()
+								.name(Component.literal("Item Rarity Background Opacity"))
+								.description(OptionDescription.of(
+										Component.literal("Control the Opacity of the color, to display a more or less pronounced shade of the color.")))
+								.binding(defaults.uiAndVisuals.itemRarityBackground.opacity,
+										() -> current.uiAndVisuals.itemRarityBackground.opacity,
+										newValue -> current.uiAndVisuals.itemRarityBackground.opacity = newValue)
+								.controller(opt -> FloatSliderControllerBuilder.create(opt)
+										.range(0.1f, 1f)
+										.step(0.05f)
+										.formatValue(f -> Component.nullToEmpty(String.format("%.2f", f))))
+								.build())
+						.build())
+				.group(OptionGroup.createBuilder()
 						.name(Component.literal("Deployable").withStyle(ChatFormatting.BOLD))
 						.description(OptionDescription.of(
 								Component.literal(""),

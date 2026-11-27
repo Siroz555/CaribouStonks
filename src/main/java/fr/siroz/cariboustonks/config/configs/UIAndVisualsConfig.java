@@ -29,6 +29,9 @@ public class UIAndVisualsConfig {
 	public ChatPrompt chatPrompt = new ChatPrompt();
 
 	@SerialEntry
+	public ItemRarityBackground itemRarityBackground = new ItemRarityBackground();
+
+	@SerialEntry
 	public Deployables deployables = new Deployables();
 
 	@SerialEntry
@@ -74,6 +77,15 @@ public class UIAndVisualsConfig {
 
 		@SerialEntry
 		public boolean clickAnywhereOnScreenToAcceptPrompt = false;
+	}
+
+	public static class ItemRarityBackground {
+
+		@SerialEntry
+		public boolean enabled = false;
+
+		@SerialEntry
+		public float opacity = 0.5f;
 	}
 
 	public static class Deployables {
