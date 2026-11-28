@@ -32,6 +32,9 @@ public class MiscConfig {
 	public boolean showObtainedDateTooltip = false;
 
 	@SerialEntry
+	public boolean calendarAndEventsDateTooltip = false;
+
+	@SerialEntry
 	public boolean serverTracker = false;
 
 	@Deprecated
