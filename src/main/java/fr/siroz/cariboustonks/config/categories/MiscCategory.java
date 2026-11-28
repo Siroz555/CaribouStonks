@@ -79,6 +79,25 @@ public class MiscCategory extends AbstractCategory {
 						.build())
 				.option(LabelOption.create(Component.empty()))
 				.option(Option.<Boolean>createBuilder()
+						.name(Component.literal("Skill Levels & Overflow"))
+						.description(OptionDescription.of(
+								Component.literal("Add more information to the Skills Menu, such as the skill's Real Level (above the max level) and a progress bar for the Next Level.")))
+						.binding(defaults.misc.moreSkillLevelInfo,
+								() -> current.misc.moreSkillLevelInfo,
+								newValue -> current.misc.moreSkillLevelInfo = newValue)
+						.controller(this::createBooleanController)
+						.build())
+				.option(Option.<Boolean>createBuilder()
+						.name(Component.literal("Server Visit History"))
+						.description(OptionDescription.of(
+								Component.literal("Allows you to display a message in the chat indicating when you were last on the server or that you've just arrived.")))
+						.binding(defaults.misc.serverTracker,
+								() -> current.misc.serverTracker,
+								newValue -> current.misc.serverTracker = newValue)
+						.controller(this::createBooleanController)
+						.build())
+				.option(LabelOption.create(Component.literal("Tooltips").withStyle(ChatFormatting.BOLD)))
+				.option(Option.<Boolean>createBuilder()
 						.name(Component.literal("Tooltip - Show Hex Color on Items"))
 						.description(OptionDescription.of(
 								Component.literal("Add the #HEX on TOP of all Dyed Item tooltip everywhere.")))
@@ -94,15 +113,6 @@ public class MiscCategory extends AbstractCategory {
 						.binding(defaults.misc.showObtainedDateTooltip,
 								() -> current.misc.showObtainedDateTooltip,
 								newValue -> current.misc.showObtainedDateTooltip = newValue)
-						.controller(this::createBooleanController)
-						.build())
-				.option(Option.<Boolean>createBuilder()
-						.name(Component.literal("Server Visit History"))
-						.description(OptionDescription.of(
-								Component.literal("Allows you to display a message in the chat indicating when you were last on the server or that you've just arrived.")))
-						.binding(defaults.misc.serverTracker,
-								() -> current.misc.serverTracker,
-								newValue -> current.misc.serverTracker = newValue)
 						.controller(this::createBooleanController)
 						.build())
 				.group(OptionGroup.createBuilder()
