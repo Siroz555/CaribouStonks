@@ -32,6 +32,7 @@
     "MultiPlayerGameModeMixin",
     "PauseScreenMixin",
     "PingDebugMonitorMixin",
+    "PlayerTabOverlayMixin",
     "RenderPipelinesMixin",
     "ScreenEffectRendererMixin",
     "ScreenMixin",

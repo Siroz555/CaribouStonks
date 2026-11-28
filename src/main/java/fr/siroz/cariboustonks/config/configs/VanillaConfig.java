@@ -23,6 +23,9 @@ public class VanillaConfig {
 	public boolean beaconBeamWithNoDepthTest = false;
 
 	@SerialEntry
+	public boolean hidePingIcon = false;
+
+	@SerialEntry
 	public Overlay overlay = new Overlay();
 
 	@SerialEntry
