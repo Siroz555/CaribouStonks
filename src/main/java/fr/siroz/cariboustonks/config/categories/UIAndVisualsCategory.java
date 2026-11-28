@@ -85,6 +85,15 @@ public class UIAndVisualsCategory extends AbstractCategory {
 								newValue -> current.uiAndVisuals.storagePreview = newValue)
 						.controller(this::createBooleanController)
 						.build())
+				.option(Option.<Boolean>createBuilder()
+						.name(Component.literal("Personal Compactor Highlighter"))
+						.description(OptionDescription.of(
+								Component.literal("Highlight items in all Personal Compactor, those that are enabled in Green and those that are Disabled in Red.")))
+						.binding(defaults.uiAndVisuals.personalCompactorHighlighter,
+								() -> current.uiAndVisuals.personalCompactorHighlighter,
+								newValue -> current.uiAndVisuals.personalCompactorHighlighter = newValue)
+						.controller(this::createBooleanController)
+						.build())
 				.group(OptionGroup.createBuilder()
 						.name(Component.literal("Quick Navigation Buttons").withStyle(ChatFormatting.BOLD))
 						.description(OptionDescription.of(
