@@ -37,6 +37,7 @@ import fr.siroz.cariboustonks.features.hunting.QuickFusionFeature;
 import fr.siroz.cariboustonks.features.hunting.tracking.TrackingShardsFeature;
 import fr.siroz.cariboustonks.features.keyshortcut.KeyShortcutFeature;
 import fr.siroz.cariboustonks.features.mining.CorpseFinderFeature;
+import fr.siroz.cariboustonks.features.misc.CalendarAndEventsDateFeature;
 import fr.siroz.cariboustonks.features.misc.HexTooltipFeature;
 import fr.siroz.cariboustonks.features.misc.HighlighterFeature;
 import fr.siroz.cariboustonks.features.misc.ItemProtectionFeature;
@@ -191,6 +192,7 @@ public final class FeatureManager {
 		registerFeature(new HexTooltipFeature(5));
 		registerFeature(new ObtainedDateTooltipFeature(55));
 		registerFeature(new SkillLevelFeature(54));
+		registerFeature(new CalendarAndEventsDateFeature(53));
 		registerFeature(new AutoCompleteCommandsFeature());
 		registerFeature(new ServerTrackerFeature());
 		registerFeature(new HighlighterFeature());

@@ -115,6 +115,15 @@ public class MiscCategory extends AbstractCategory {
 								newValue -> current.misc.showObtainedDateTooltip = newValue)
 						.controller(this::createBooleanController)
 						.build())
+				.option(Option.<Boolean>createBuilder()
+						.name(Component.literal("Tooltip - Calendar and Events Date/Time"))
+						.description(OptionDescription.of(
+								Component.literal("Add the actual Date and Time to the Tooltip in the Calendar and Events menu.")))
+						.binding(defaults.misc.calendarAndEventsDateTooltip,
+								() -> current.misc.calendarAndEventsDateTooltip,
+								newValue -> current.misc.calendarAndEventsDateTooltip = newValue)
+						.controller(this::createBooleanController)
+						.build())
 				.group(OptionGroup.createBuilder()
 						.name(Component.literal("Auto Complete Commands").withStyle(ChatFormatting.BOLD))
 						.collapsed(false)
