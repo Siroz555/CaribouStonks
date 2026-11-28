@@ -69,22 +69,32 @@ public final class TimeUtil {
 	 * Extracts the {@link Duration} from the given input ({@link TimeUtil#TIME_PATTERN})
 	 * <p>
 	 * Input: 4d 16h 50m 10s => Duration: 4d 16h 50m 10s
+	 * <p>
+	 * The timer can be anywhere in the input, the first one found is used.
+	 * Input: Starts in: 6h 42m => Duration: 6h 42m
 	 *
 	 * @param input the input String
 	 * @return the Duration result {@code or} {@link Duration#ZERO}
 	 */
 	public static Duration extractDuration(@NonNull String input) {
 		Matcher matcher = TIME_PATTERN.matcher(input);
-		if (!matcher.find()) return Duration.ZERO;
-		try {
-			long days = matcher.group(1) != null ? Long.parseLong(matcher.group(1)) : 0;
-			long hours = matcher.group(2) != null ? Long.parseLong(matcher.group(2)) : 0;
-			long minutes = matcher.group(3) != null ? Long.parseLong(matcher.group(3)) : 0;
-			long seconds = matcher.group(4) != null ? Long.parseLong(matcher.group(4)) : 0;
-			return Duration.ofDays(days).plusHours(hours).plusMinutes(minutes).plusSeconds(seconds);
-		} catch (Exception _) {
-			return Duration.ZERO;
+		while (matcher.find()) {
+			// Le pattern accepte la chaîne vide, ignore les correspondances sans aucune valeur.
+			if (matcher.group(1) == null && matcher.group(2) == null && matcher.group(3) == null && matcher.group(4) == null) {
+				continue;
+			}
+
+			try {
+				long days = matcher.group(1) != null ? Long.parseLong(matcher.group(1)) : 0;
+				long hours = matcher.group(2) != null ? Long.parseLong(matcher.group(2)) : 0;
+				long minutes = matcher.group(3) != null ? Long.parseLong(matcher.group(3)) : 0;
+				long seconds = matcher.group(4) != null ? Long.parseLong(matcher.group(4)) : 0;
+				return Duration.ofDays(days).plusHours(hours).plusMinutes(minutes).plusSeconds(seconds);
+			} catch (Exception _) {
+				return Duration.ZERO;
+			}
 		}
+		return Duration.ZERO;
 	}
 
 	/**

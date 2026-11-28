@@ -92,7 +92,7 @@ public final class ForgeReminderFeature extends Feature {
 			if (itemStack.is(Items.FURNACE)) {
 				highlights.add(ColorHighlight.green(entry.getIntKey(), 0.5f));
 			} else {
-				String lore = ItemUtil.getLoreLineIf(itemStack, s -> s.contains("Time"));
+				String lore = ItemUtil.getLoreLineIf(itemStack, s -> s.startsWith("Time Remaining: "));
 				if (lore == null) continue;
 
 				Duration duration = TimeUtil.extractDuration(lore.replace("Time Remaining: ", ""));
