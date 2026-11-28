@@ -23,6 +23,9 @@ public class UIAndVisualsConfig {
 	public boolean storagePreview = false;
 
 	@SerialEntry
+	public boolean personalCompactorHighlighter = false;
+
+	@SerialEntry
 	public QuickNavigation quickNavigation = new QuickNavigation();
 
 	@SerialEntry

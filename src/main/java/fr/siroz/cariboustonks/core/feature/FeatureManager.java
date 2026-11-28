@@ -67,6 +67,7 @@ import fr.siroz.cariboustonks.features.ui.AbiphoneFavoriteContactFeature;
 import fr.siroz.cariboustonks.features.ui.ChatPromptFeature;
 import fr.siroz.cariboustonks.features.ui.ColoredEnchantmentFeature;
 import fr.siroz.cariboustonks.features.ui.ItemRarityBackgroundFeature;
+import fr.siroz.cariboustonks.features.ui.PersonalCompactorFeature;
 import fr.siroz.cariboustonks.features.ui.SacksOverlayFeature;
 import fr.siroz.cariboustonks.features.ui.SelectedPetHighlightFeature;
 import fr.siroz.cariboustonks.features.ui.StoragePreviewFeature;
@@ -178,6 +179,7 @@ public final class FeatureManager {
 		registerFeature(new TabListWidgetExtractorFeature());
 		registerFeature(new ChatPromptFeature());
 		registerFeature(new ItemRarityBackgroundFeature());
+		registerFeature(new PersonalCompactorFeature());
 		// UI - HUDs
 		registerFeature(new FpsHud());
 		registerFeature(new PingHud());
