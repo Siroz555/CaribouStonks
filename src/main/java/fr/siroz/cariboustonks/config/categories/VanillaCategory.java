@@ -79,6 +79,15 @@ public class VanillaCategory extends AbstractCategory {
 								newValue -> current.vanilla.beaconBeamWithNoDepthTest = newValue)
 						.controller(this::createBooleanController)
 						.build())
+				.option(Option.<Boolean>createBuilder()
+						.name(Component.literal("Hide Player List Latency Ping Icon"))
+						.description(OptionDescription.of(
+								Component.literal("Hides the Latency indicator in the Player List (TAB).")))
+						.binding(defaults.vanilla.hidePingIcon,
+								() -> current.vanilla.hidePingIcon,
+								newValue -> current.vanilla.hidePingIcon = newValue)
+						.controller(this::createBooleanController)
+						.build())
 				.group(OptionGroup.createBuilder()
 						.name(Component.literal("Zoom").withStyle(ChatFormatting.BOLD))
 						.description(OptionDescription.of(
