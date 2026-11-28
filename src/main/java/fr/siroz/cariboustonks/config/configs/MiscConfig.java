@@ -23,6 +23,9 @@ public class MiscConfig {
 	public BestiaryTracker bestiaryTracker = new BestiaryTracker();
 
 	@SerialEntry
+	public boolean moreSkillLevelInfo = false;
+
+	@SerialEntry
 	public boolean showHexOnDyedItemEverywhere = false;
 
 	@SerialEntry
