@@ -26,6 +26,9 @@ public class VanillaConfig {
 	public boolean hidePingIcon = false;
 
 	@SerialEntry
+	public boolean closeSignWithEnter = false;
+
+	@SerialEntry
 	public Overlay overlay = new Overlay();
 
 	@SerialEntry

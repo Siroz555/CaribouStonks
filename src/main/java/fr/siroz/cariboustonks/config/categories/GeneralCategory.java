@@ -246,16 +246,6 @@ public class GeneralCategory extends AbstractCategory {
 										newValue -> current.general.stonks.bazaarOrderTracker = newValue)
 								.controller(this::createBooleanController)
 								.build())
-						.option(Option.<Boolean>createBuilder()
-								.name(Component.literal("Bazaar - Press ENTER to validate orders"))
-								.description(OptionDescription.of(
-										Component.literal("Validate Buy/Sell orders by pressing"),
-										Component.literal("ENTER").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD)))
-								.binding(defaults.general.stonks.bazaarSignEditEnterValidation,
-										() -> current.general.stonks.bazaarSignEditEnterValidation,
-										newValue -> current.general.stonks.bazaarSignEditEnterValidation = newValue)
-								.controller(this::createBooleanController)
-								.build())
 						// Auction House
 						.option(LabelOption.create(Component.literal("| Auction House").withStyle(ChatFormatting.BOLD)))
 						.option(Option.<Boolean>createBuilder()

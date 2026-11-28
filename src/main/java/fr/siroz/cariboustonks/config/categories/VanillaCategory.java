@@ -88,6 +88,15 @@ public class VanillaCategory extends AbstractCategory {
 								newValue -> current.vanilla.hidePingIcon = newValue)
 						.controller(this::createBooleanController)
 						.build())
+				.option(Option.<Boolean>createBuilder()
+						.name(Component.literal("Press ENTER to close Signs"))
+						.description(OptionDescription.of(
+								Component.literal("Closes any Signs when pressing the Enter Key.")))
+						.binding(defaults.vanilla.closeSignWithEnter,
+								() -> current.vanilla.closeSignWithEnter,
+								newValue -> current.vanilla.closeSignWithEnter = newValue)
+						.controller(this::createBooleanController)
+						.build())
 				.group(OptionGroup.createBuilder()
 						.name(Component.literal("Zoom").withStyle(ChatFormatting.BOLD))
 						.description(OptionDescription.of(

@@ -89,9 +89,6 @@ public class GeneralConfig {
 		public boolean bazaarOrderTracker = false;
 
 		@SerialEntry
-		public boolean bazaarSignEditEnterValidation = false;
-
-		@SerialEntry
 		public boolean showGradientInGraphScreen = false;
 
 		@SerialEntry
