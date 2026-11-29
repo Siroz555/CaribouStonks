@@ -35,6 +35,9 @@ public class MiscConfig {
 	public boolean calendarAndEventsDateTooltip = false;
 
 	@SerialEntry
+	public boolean signCalculator = false;
+
+	@SerialEntry
 	public boolean serverTracker = false;
 
 	@Deprecated
