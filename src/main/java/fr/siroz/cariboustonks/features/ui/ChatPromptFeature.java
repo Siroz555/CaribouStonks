@@ -147,6 +147,12 @@ public class ChatPromptFeature extends Feature {
 			}
 			return Optional.empty(); // continue la traversée
 		}, Style.EMPTY);
+
+		// Le message du RNG Meter avec exp quand on termine un Slayer Boss, c'est horrible
+		if (!events.isEmpty() && message.getString().contains("RNG Meter")) {
+			return List.of();
+		}
+
 		return List.copyOf(events);
 	}
 
