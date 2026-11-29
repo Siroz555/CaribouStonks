@@ -29,13 +29,14 @@ import net.minecraft.world.item.Items;
 import org.jspecify.annotations.NonNull;
 
 public final class StonksAuctionReminderFeature extends Feature {
-
 	private static final Pattern TITLE_PATTERN = Pattern.compile("^Stonks Auction$");
 
 	private static final Pattern NEXT_AUCTION_PATTERN = Pattern.compile("Auction ends in\\s*(?:(\\d+)\\s*h)?\\s*(?:(\\d+)\\s*m)?\\s*(?:(\\d+)\\s*s)?");
 	private static final int BID_SLOT = 11;
 	private static final String REMINDER_TYPE = "NEXT_STONKS_AUCTION";
 	private static final ItemStackTemplate ICON = new ItemStackTemplate(Items.PAPER);
+	private static final long ALERT_LEAD_SECONDS = 120L; // 2min, ça va c'est correct
+	private static final long ALERT_ROUNDING_TOLERANCE_SECONDS = 10L;
 
 	public StonksAuctionReminderFeature() {
 		this.addComponent(ReminderComponent.class, ReminderComponent.builder(REMINDER_TYPE)
@@ -72,12 +73,16 @@ public final class StonksAuctionReminderFeature extends Feature {
 			if (minutesStr != null) totalSeconds += Long.parseLong(minutesStr) * 60L;
 			if (secondsStr != null) totalSeconds += Long.parseLong(secondsStr);
 
-			Instant nextStage = Instant.now().plusSeconds(totalSeconds);
+			if (totalSeconds <= ALERT_LEAD_SECONDS + ALERT_ROUNDING_TOLERANCE_SECONDS) {
+				return List.of();
+			}
+
+			Instant alertAt = Instant.now().plusSeconds(totalSeconds - ALERT_LEAD_SECONDS);
 
 			TimedObjectModel timedObject = new TimedObjectModel(
 					"stonksauctions::next",
 					"empty",
-					nextStage,
+					alertAt,
 					REMINDER_TYPE);
 
 			CaribouStonks.systems()
@@ -99,7 +104,7 @@ public final class StonksAuctionReminderFeature extends Feature {
 	private void onReminderExpire(@NonNull TimedObjectModel timedObject) {
 		MutableComponent message = Component.empty()
 				.append(Component.literal("[Stonks Auction] ").withStyle(ChatFormatting.LIGHT_PURPLE))
-				.append(Component.literal("Diaz Stonks Auction available!").withStyle(ChatFormatting.DARK_PURPLE))
+				.append(Component.literal("Diaz Stonks Auction Ends Soon!").withStyle(ChatFormatting.DARK_PURPLE))
 				.append(Component.literal(" CLICK").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD))
 				.withStyle(style -> style
 						.withHoverEvent(new HoverEvent.ShowText(Component.literal("Click to Warp stonks").withStyle(ChatFormatting.YELLOW)))
@@ -107,7 +112,7 @@ public final class StonksAuctionReminderFeature extends Feature {
 		MutableComponent notification = Component.empty()
 				.append(Component.literal("Stonks Auction").withStyle(ChatFormatting.LIGHT_PURPLE))
 				.append(Component.literal("\n"))
-				.append(Component.literal("Diaz Stonks Auction available!").withStyle(ChatFormatting.DARK_PURPLE));
+				.append(Component.literal("Diaz Stonks Auction Ends Soon!").withStyle(ChatFormatting.DARK_PURPLE));
 
 		PlayerContext.sendMessageWithPrefix(message);
 		PlayerContext.showNotification(notification, ICON.create());
