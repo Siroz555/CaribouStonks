@@ -1,22 +1,42 @@
 package fr.siroz.cariboustonks.platform.mixin;
 
+import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.platform.InputConstants;
+import fr.siroz.cariboustonks.CaribouStonks;
 import fr.siroz.cariboustonks.config.ConfigManager;
+import fr.siroz.cariboustonks.features.misc.SignCalculatorFeature;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(AbstractSignEditScreen.class)
 public abstract class SignEditScreenMixin extends Screen {
 
 	@Shadow
+	@Final
+	private String[] messages;
+
+	@Shadow
 	public abstract void onClose();
+
+	@Unique
+	private SignCalculatorFeature signCalculator;
+
+	@Unique
+	private SignCalculatorFeature signCalculator() {
+		if (signCalculator == null) signCalculator = CaribouStonks.features().getFeature(SignCalculatorFeature.class);
+		return signCalculator;
+	}
 
 	protected SignEditScreenMixin(Component title) {
 		super(title);
@@ -24,8 +44,27 @@ public abstract class SignEditScreenMixin extends Screen {
 
 	@Inject(method = "keyPressed", at = @At("HEAD"))
 	private void cariboustonks$onKeyPressedEvent(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
-		if (event.input() != InputConstants.KEY_NUMPADENTER) return;
-		if (!ConfigManager.getConfig().vanilla.closeSignWithEnter) return;
-		this.onClose();
+		if (event.input() == InputConstants.KEY_NUMPADENTER || event.input() == InputConstants.KEY_RETURN) { // 40
+			if (ConfigManager.getConfig().vanilla.closeSignWithEnter) this.onClose();
+		}
+	}
+
+	@Inject(method = "extractRenderState", at = @At("HEAD"))
+	private void cariboustonks$onSignRender(CallbackInfo ci, @Local(name = "graphics", argsOnly = true) GuiGraphicsExtractor graphics) {
+		if (signCalculator().canProcess(messages)) {
+			signCalculator().renderCalculator(graphics, messages[0], graphics.guiWidth() / 2, 55);
+		}
+	}
+
+	@Inject(method = "onDone", at = @At("HEAD"))
+	private void cariboustonks$replaceSignMessage(CallbackInfo ci) {
+		if (signCalculator().canProcess(messages)) {
+			boolean isPrice = messages[2].contains("price");
+			String value = signCalculator().getOutput(isPrice);
+			if (value.length() >= 15) {
+				value = value.substring(0, 15);
+			}
+			messages[0] = value;
+		}
 	}
 }

@@ -46,6 +46,7 @@ import fr.siroz.cariboustonks.features.misc.PartyCommandFeature;
 import fr.siroz.cariboustonks.features.misc.SearchBarCalculatorFeature;
 import fr.siroz.cariboustonks.features.misc.ServerTrackerFeature;
 import fr.siroz.cariboustonks.features.misc.AutoCompleteCommandsFeature;
+import fr.siroz.cariboustonks.features.misc.SignCalculatorFeature;
 import fr.siroz.cariboustonks.features.misc.SkillLevelFeature;
 import fr.siroz.cariboustonks.features.misc.bestiary.BestiaryTrackerFeature;
 import fr.siroz.cariboustonks.features.reminders.BoosterCookieReminderFeature;
@@ -198,6 +199,7 @@ public final class FeatureManager {
 		registerFeature(new HighlighterFeature());
 		registerFeature(new PartyCommandFeature());
 		registerFeature(new SearchBarCalculatorFeature());
+		registerFeature(new SignCalculatorFeature());
 		// Visuals
 		registerFeature(new WaypointFeature());
 		registerFeature(new RareDropVisualEffectFeature());

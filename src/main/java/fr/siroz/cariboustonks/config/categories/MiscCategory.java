@@ -88,6 +88,16 @@ public class MiscCategory extends AbstractCategory {
 						.controller(this::createBooleanController)
 						.build())
 				.option(Option.<Boolean>createBuilder()
+						.name(Component.literal("Sign Calculator - Math & Shorthand"))
+						.description(OptionDescription.of(
+								Component.literal("Enables live Math Evaluation and number shorthand (e.g. 5k or 55M) inside the Sign edit Screen."),
+								Component.literal("Expressions and shorthand values are automatically replaced with their calculated result when you close the Sign Menu.")))
+						.binding(defaults.misc.signCalculator,
+								() -> current.misc.signCalculator,
+								newValue -> current.misc.signCalculator = newValue)
+						.controller(this::createBooleanController)
+						.build())
+				.option(Option.<Boolean>createBuilder()
 						.name(Component.literal("Server Visit History"))
 						.description(OptionDescription.of(
 								Component.literal("Allows you to display a message in the chat indicating when you were last on the server or that you've just arrived.")))
