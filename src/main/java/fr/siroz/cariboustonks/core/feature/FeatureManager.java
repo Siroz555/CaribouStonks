@@ -57,7 +57,7 @@ import fr.siroz.cariboustonks.features.reminders.UbikCubeReminderFeature;
 import fr.siroz.cariboustonks.features.slayers.HighlightSlayerMobFeature;
 import fr.siroz.cariboustonks.features.slayers.SlayerCocoonedWarningFeature;
 import fr.siroz.cariboustonks.features.slayers.SlayerStatsFeature;
-import fr.siroz.cariboustonks.features.slayers.boss.TarantulaBossFeature;
+import fr.siroz.cariboustonks.features.slayers.tarantula.TarantulaBossFeature;
 import fr.siroz.cariboustonks.features.stonks.CopyLowestBinFeature;
 import fr.siroz.cariboustonks.features.stonks.ItemValueViewerFeature;
 import fr.siroz.cariboustonks.features.stonks.StonksCommandFeature;

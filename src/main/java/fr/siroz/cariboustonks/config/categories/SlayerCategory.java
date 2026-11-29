@@ -44,6 +44,41 @@ public class SlayerCategory extends AbstractCategory {
 						.controller(this::createBooleanController)
 						.build())
 				.group(OptionGroup.createBuilder()
+						.name(Component.literal("Slayer's Bosses").withStyle(ChatFormatting.BOLD))
+						.description(OptionDescription.of(
+								Component.literal("Control different settings during Boss Fight")))
+						.collapsed(false)
+						.option(LabelOption.create(Component.literal("| Spider - Tarantula Broodfather").withStyle(ChatFormatting.BOLD)))
+						.option(Option.<Boolean>createBuilder()
+								.name(Component.literal("Tarantula Broodfather - Highlight Cocoon Eggs"))
+								.description(OptionDescription.of(
+										Component.literal("Highlight Cocoon Eggs summoned by the Tarantula Broodfather Tier V with a custom glow color.")))
+								.binding(defaults.slayer.tarantulaBoss.highlightBossEggs,
+										() -> current.slayer.tarantulaBoss.highlightBossEggs,
+										newValue -> current.slayer.tarantulaBoss.highlightBossEggs = newValue)
+								.controller(this::createBooleanController)
+								.build())
+						.option(Option.<Color>createBuilder()
+								.name(Component.literal("Tarantula Broodfather - Highlight Cocoon Eggs Color"))
+								.description(OptionDescription.of(
+										Component.literal("Change the glow color of the Highlight Cocoon Eggs.")))
+								.binding(defaults.slayer.tarantulaBoss.highlightBossEggsColor,
+										() -> current.slayer.tarantulaBoss.highlightBossEggsColor,
+										newValue -> current.slayer.tarantulaBoss.highlightBossEggsColor = newValue)
+								.controller(ColorControllerBuilder::create)
+								.build())
+						.option(Option.<Boolean>createBuilder()
+								.name(Component.literal("Tarantula Broodfather - Show Cursor lines to Cocoon Eggs"))
+								.description(OptionDescription.of(
+										Component.literal("Show lines from your Cursor to the Cocoon Eggs.")))
+								.binding(defaults.slayer.tarantulaBoss.showCursorLineToBossEggs,
+										() -> current.slayer.tarantulaBoss.showCursorLineToBossEggs,
+										newValue -> current.slayer.tarantulaBoss.showCursorLineToBossEggs = newValue)
+								.controller(this::createBooleanController)
+								.build())
+						.option(LabelOption.create(Component.literal("| Wolf - Sven Packmaster").withStyle(ChatFormatting.BOLD)))
+						.build())
+				.group(OptionGroup.createBuilder()
 						.name(Component.literal("Slayer Spawn Alerts").withStyle(ChatFormatting.BOLD))
 						.description(OptionDescription.of(
 								Component.literal("Spawn Alerts settings")))
@@ -140,40 +175,6 @@ public class SlayerCategory extends AbstractCategory {
 								.binding(defaults.slayer.showStatsInChat,
 										() -> current.slayer.showStatsInChat,
 										newValue -> current.slayer.showStatsInChat = newValue)
-								.controller(this::createBooleanController)
-								.build())
-						.build())
-				.group(OptionGroup.createBuilder()
-						.name(Component.literal("Slayer's Bosses").withStyle(ChatFormatting.BOLD))
-						.description(OptionDescription.of(
-								Component.literal("Control different settings during Boss Fight")))
-						.collapsed(false)
-						.option(LabelOption.create(Component.literal("| Spider - Tarantula Broodfather").withStyle(ChatFormatting.BOLD)))
-						.option(Option.<Boolean>createBuilder()
-								.name(Component.literal("Highlight Boss Cocoon Eggs"))
-								.description(OptionDescription.of(
-										Component.literal("Highlight Cocoon Eggs summoned by the Tarantula Broodfather Tier V with a custom glow color.")))
-								.binding(defaults.slayer.tarantulaBoss.highlightBossEggs,
-										() -> current.slayer.tarantulaBoss.highlightBossEggs,
-										newValue -> current.slayer.tarantulaBoss.highlightBossEggs = newValue)
-								.controller(this::createBooleanController)
-								.build())
-						.option(Option.<Color>createBuilder()
-								.name(Component.literal("Highlight Boss Cocoon Eggs Color"))
-								.description(OptionDescription.of(
-										Component.literal("Change the glow color of the Highlight Cocoon Eggs.")))
-								.binding(defaults.slayer.tarantulaBoss.highlightBossEggsColor,
-										() -> current.slayer.tarantulaBoss.highlightBossEggsColor,
-										newValue -> current.slayer.tarantulaBoss.highlightBossEggsColor = newValue)
-								.controller(ColorControllerBuilder::create)
-								.build())
-						.option(Option.<Boolean>createBuilder()
-								.name(Component.literal("Show Cursor lines to Cocoon Eggs"))
-								.description(OptionDescription.of(
-										Component.literal("Show lines from your Cursor to the Cocoon Eggs.")))
-								.binding(defaults.slayer.tarantulaBoss.showCursorLineToBossEggs,
-										() -> current.slayer.tarantulaBoss.showCursorLineToBossEggs,
-										newValue -> current.slayer.tarantulaBoss.showCursorLineToBossEggs = newValue)
 								.controller(this::createBooleanController)
 								.build())
 						.build())
