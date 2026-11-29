@@ -11,7 +11,6 @@ import fr.siroz.cariboustonks.features.combat.LowHealthWarningFeature;
 import fr.siroz.cariboustonks.features.combat.RagnarockAxeFeature;
 import fr.siroz.cariboustonks.features.combat.SecondLifeFeature;
 import fr.siroz.cariboustonks.features.combat.WitherShieldFeature;
-import fr.siroz.cariboustonks.features.dungeon.CroesusMenuFeature;
 import fr.siroz.cariboustonks.features.dungeon.SadanBossFeature;
 import fr.siroz.cariboustonks.features.dungeon.ThornBossFeature;
 import fr.siroz.cariboustonks.features.dungeon.WitherKingDragonFeature;
@@ -114,7 +113,6 @@ public final class FeatureManager {
 		registerFeature(new SecondLifeFeature());
 		registerFeature(new WitherShieldFeature());
 		// Dungeons
-		registerFeature(new CroesusMenuFeature());
 		registerFeature(new ThornBossFeature());
 		registerFeature(new SadanBossFeature());
 		registerFeature(new WitherKingDragonFeature());
