@@ -1,4 +1,4 @@
-package fr.siroz.cariboustonks.features.slayers.boss;
+package fr.siroz.cariboustonks.features.slayers.tarantula;
 
 import fr.siroz.cariboustonks.CaribouStonks;
 import fr.siroz.cariboustonks.core.component.EntityGlowComponent;
