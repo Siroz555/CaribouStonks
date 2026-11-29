@@ -392,7 +392,7 @@ public class GeneralCategory extends AbstractCategory {
 						.option(Option.<Boolean>createBuilder()
 								.name(Component.literal("Stonks Auction Reminder"))
 								.description(OptionDescription.of(
-										Component.literal("Activate a reminder when the Diaz Stonks Auction is ready to bid or recovered.")))
+										Component.literal("Activate a reminder when the Diaz Stonks Auction Ends Soon (2 minutes).")))
 								.binding(defaults.general.reminders.stonksAuction,
 										() -> current.general.reminders.stonksAuction,
 										newValue -> current.general.reminders.stonksAuction = newValue)
