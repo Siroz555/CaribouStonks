@@ -37,7 +37,7 @@ public final class BazaarFetcher {
 	private static final String BAZAAR_URL = "https://api.hypixel.net/v2/skyblock/bazaar";
 
 	private final HypixelDataSource hypixelDataSource;
-	private final int intervalInMinutes;
+	private final int intervalInSeconds;
 	private final BooleanSupplier shouldFetch;
 
 	private final AtomicBoolean fetchInProgress;
@@ -50,18 +50,18 @@ public final class BazaarFetcher {
 
 	public BazaarFetcher(
 			HypixelDataSource hypixelDataSource,
-			int intervalInMinutes,
+			int intervalInSeconds,
 			@NonNull BooleanSupplier shouldFetch
 	) {
 		this.hypixelDataSource = hypixelDataSource;
-		this.intervalInMinutes = intervalInMinutes;
+		this.intervalInSeconds = intervalInSeconds;
 		this.shouldFetch = shouldFetch;
 		this.fetchInProgress = new AtomicBoolean(false);
 		this.lastFetchSuccessful = new AtomicBoolean(false);
 		this.bazaarCache = new AtomicReference<>(Map.of());
 		this.lastBazaarUpdate = null;
 		this.firstBazaarUpdated = false;
-		CaribouStonks.LOGGER.info("[BazaarFetcher] Bazaar products will be updated every {} minute", intervalInMinutes);
+		CaribouStonks.LOGGER.info("[BazaarFetcher] Bazaar products will be updated every {} seconds", intervalInSeconds);
 	}
 
 	/**
@@ -82,7 +82,7 @@ public final class BazaarFetcher {
 					}
 				});
 			}
-		}, intervalInMinutes, TimeUnit.MINUTES);
+		}, intervalInSeconds, TimeUnit.SECONDS);
 	}
 
 	/**
