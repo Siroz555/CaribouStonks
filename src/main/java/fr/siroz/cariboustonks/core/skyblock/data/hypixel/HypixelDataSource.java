@@ -72,7 +72,7 @@ public final class HypixelDataSource {
 
 	public HypixelDataSource() {
 		this.itemsFetcher = new ItemsFetcher(this, apiFixer);
-		this.bazaarFetcher = new BazaarFetcher(this, 5, () -> ConfigManager.getConfig().general.internal.fetchBazaarData);
+		this.bazaarFetcher = new BazaarFetcher(this, 60, () -> ConfigManager.getConfig().general.internal.fetchBazaarData);
 		this.electionFetcher = new ElectionFetcher();
 		// Event listener
 		ClientLifecycleEvents.CLIENT_STARTED.register(_ -> onClientStarted());
