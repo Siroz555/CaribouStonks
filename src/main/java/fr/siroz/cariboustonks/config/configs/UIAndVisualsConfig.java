@@ -26,6 +26,9 @@ public class UIAndVisualsConfig {
 	public boolean personalCompactorHighlighter = false;
 
 	@SerialEntry
+	public boolean baitSackHighlighter = false;
+
+	@SerialEntry
 	public QuickNavigation quickNavigation = new QuickNavigation();
 
 	@SerialEntry

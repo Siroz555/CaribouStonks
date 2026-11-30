@@ -94,6 +94,15 @@ public class UIAndVisualsCategory extends AbstractCategory {
 								newValue -> current.uiAndVisuals.personalCompactorHighlighter = newValue)
 						.controller(this::createBooleanController)
 						.build())
+				.option(Option.<Boolean>createBuilder()
+						.name(Component.literal("Selected Bait Highlight in Sack"))
+						.description(OptionDescription.of(
+								Component.literal("Highlight the Selected Bait in your Bait Sack.")))
+						.binding(defaults.uiAndVisuals.baitSackHighlighter,
+								() -> current.uiAndVisuals.baitSackHighlighter,
+								newValue -> current.uiAndVisuals.baitSackHighlighter = newValue)
+						.controller(this::createBooleanController)
+						.build())
 				.group(OptionGroup.createBuilder()
 						.name(Component.literal("Quick Navigation Buttons").withStyle(ChatFormatting.BOLD))
 						.description(OptionDescription.of(

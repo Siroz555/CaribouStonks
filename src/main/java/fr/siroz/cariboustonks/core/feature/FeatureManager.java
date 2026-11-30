@@ -71,6 +71,7 @@ import fr.siroz.cariboustonks.features.ui.ColoredEnchantmentFeature;
 import fr.siroz.cariboustonks.features.ui.ItemRarityBackgroundFeature;
 import fr.siroz.cariboustonks.features.ui.PersonalCompactorFeature;
 import fr.siroz.cariboustonks.features.ui.SacksOverlayFeature;
+import fr.siroz.cariboustonks.features.ui.SelectedBaitHighlightFeature;
 import fr.siroz.cariboustonks.features.ui.SelectedPetHighlightFeature;
 import fr.siroz.cariboustonks.features.ui.StoragePreviewFeature;
 import fr.siroz.cariboustonks.features.ui.TabListWidgetExtractorFeature;
@@ -181,6 +182,7 @@ public final class FeatureManager {
 		registerFeature(new ChatPromptFeature());
 		registerFeature(new ItemRarityBackgroundFeature());
 		registerFeature(new PersonalCompactorFeature());
+		registerFeature(new SelectedBaitHighlightFeature());
 		// UI - HUDs
 		registerFeature(new FpsHud());
 		registerFeature(new PingHud());
