@@ -62,13 +62,13 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
 		}
 	}
 
-	@WrapOperation(method = "extractTooltip", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;setTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;IILnet/minecraft/resources/Identifier;Z)V"))
-	private void cariboustonks$onExtractMouseOverTooltip(GuiGraphicsExtractor instance, Font font, List<Component> texts, Optional<TooltipComponent> optionalImage, int xo, int yo, @Nullable Identifier style, boolean extraSpaceAfterFirstLine, Operation<Void> original) {
+	@WrapOperation(method = "extractTooltip", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;setTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;IILnet/minecraft/resources/Identifier;)V"))
+	private void cariboustonks$onExtractMouseOverTooltip(GuiGraphicsExtractor instance, Font font, List<Component> texts, Optional<TooltipComponent> optionalImage, int xo, int yo, @Nullable Identifier style, Operation<Void> original) {
 		if (minecraft.player != null && hoveredSlot != null && hoveredSlot.container != minecraft.player.getInventory()) {
 			if (!GuiEvents.MOUSE_OVER_TOOLTIP_EVENT.invoker().onMouseOverTooltip(instance, this, hoveredSlot.getContainerSlot(), xo, yo)) {
 				return;
 			}
 		}
-		original.call(instance, font, texts, optionalImage, xo, yo, style, extraSpaceAfterFirstLine);
+		original.call(instance, font, texts, optionalImage, xo, yo, style);
 	}
 }
