@@ -56,6 +56,7 @@ import fr.siroz.cariboustonks.features.reminders.UbikCubeReminderFeature;
 import fr.siroz.cariboustonks.features.slayers.HighlightSlayerMobFeature;
 import fr.siroz.cariboustonks.features.slayers.SlayerCocoonedWarningFeature;
 import fr.siroz.cariboustonks.features.slayers.SlayerStatsFeature;
+import fr.siroz.cariboustonks.features.slayers.sven.SvenBossFeature;
 import fr.siroz.cariboustonks.features.slayers.tarantula.TarantulaBossFeature;
 import fr.siroz.cariboustonks.features.stonks.CopyLowestBinFeature;
 import fr.siroz.cariboustonks.features.stonks.ItemValueViewerFeature;
@@ -162,6 +163,7 @@ public final class FeatureManager {
 		registerFeature(new SlayerStatsFeature());
 		// Slayers - Bosses
 		registerFeature(new TarantulaBossFeature());
+		registerFeature(new SvenBossFeature());
 		// Stonks
 		registerFeature(new ItemValueViewerFeature());
 		registerFeature(new StonksCommandFeature());

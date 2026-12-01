@@ -77,6 +77,25 @@ public class SlayerCategory extends AbstractCategory {
 								.controller(this::createBooleanController)
 								.build())
 						.option(LabelOption.create(Component.literal("| Wolf - Sven Packmaster").withStyle(ChatFormatting.BOLD)))
+						.option(Option.<Boolean>createBuilder()
+								.name(Component.literal("Sven Packmaster (T5) - Alpha Chief Solver"))
+								.description(OptionDescription.of(
+										Component.literal("Allows you to solve and target the correct Alpha Chief during the T5 Boss phase."),
+										Component.literal("Displays a line from your Cursor and Highlights the correct Alpha Chief.")))
+								.binding(defaults.slayer.svenBoss.alphaChiefSolver,
+										() -> current.slayer.svenBoss.alphaChiefSolver,
+										newValue -> current.slayer.svenBoss.alphaChiefSolver = newValue)
+								.controller(this::createBooleanController)
+								.build())
+						.option(Option.<Color>createBuilder()
+								.name(Component.literal("Sven Packmaster (T5) - Alpha Chief Solver - Color"))
+								.description(OptionDescription.of(
+										Component.literal("Change the color of the Cursor Line and the Highlight.")))
+								.binding(defaults.slayer.svenBoss.alphaChiefSolverColor,
+										() -> current.slayer.svenBoss.alphaChiefSolverColor,
+										newValue -> current.slayer.svenBoss.alphaChiefSolverColor = newValue)
+								.controller(ColorControllerBuilder::create)
+								.build())
 						.build())
 				.group(OptionGroup.createBuilder()
 						.name(Component.literal("Slayer Spawn Alerts").withStyle(ChatFormatting.BOLD))
