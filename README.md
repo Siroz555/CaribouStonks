@@ -32,18 +32,19 @@ Lightweight and efficient.
     - /stonks {item} Command: Display prices and other information simply anywhere.
     - Search engine for all SkyBlock items.
     - KeyBind to find an item.
-    - Bazaar: Press ENTER to validate the last input.
+    - Bazaar Order Tracker: Displays Icons to make it easier to track orders.
     - Auction House: Auto Copy Lowest BIN Price -1
 
 - Reminders
     - Booster Cookie: Buff Status & Buff Inactive Reminder.
     - Greenhouse: Growth Stage Reminder & Pre-Reminder.
     - Split or Steal: Reminder when the Ubik's Cube is ready.
-    - Stonks Auction: Reminder when the Diaz Stonks Auction is ready to bid or recovered.
+    - Stonks Auction: Reminder when the Diaz Stonks Auction Ends Soon (2min)
     - Forge: Reminder when a forge item is completed.
     - Enchanted Cloak: Reminders when a boost is ready.
 
 - KeyShortcut: Link Keybinds to commands to be executed.
+- Item Protection (Drop): Prevents Drop. Depends on the configured Rarity.
 
 **Vanilla**
 
@@ -52,6 +53,8 @@ Lightweight and efficient.
 - Stop the cursor reset position between GUIs.
 - Display your own Nametag in F5.
 - Uninterrupted Music when switching worlds.
+- Enter Key to close Signs.
+- Hide Ping Icon in the Player List.
 - In-game Zoom. (default to C).
 - Scrollable Tooltips.
 - Chat:
@@ -74,6 +77,12 @@ Lightweight and efficient.
 
 - NPC dialogue/Prompt - Click anywhere on screen to accept NPCs dialogue/prompt.
 - Rare Drops Visual Effect: Visual effect triggered upon obtaining Rare Drops.
+- Item Rarity Background: Displays a colored background based on the Rarity.
+- Quick Navigation Buttons:
+    - Displays buttons around in-game inventories that allow you to perform actions.
+    - Teleporting to an Island or opening another Menu, for quick navigation or access.
+- Storage Preview:
+    - When hovering mouse over Ender Chests or Backpacks, you'll see a preview of their contents.
 - Deployable:
     - Display all active Deployable in a HUD with their respective timer.
     - Individual detection config.
@@ -98,6 +107,8 @@ Lightweight and efficient.
     - Displays the item stored and the max capacity.
     - Displays the total value of the sack.
 - Highlight selected Pet in the Pet Menu.
+- Highlight selected Bait in the Bait Sack.
+- Personal Compactor Highlighter.
 - Create & highlight favorite contacts in the Abiphone Menu
 - Create and customize Waypoints.
 - Display a Waypoint in the world when a player shares its position.
@@ -198,7 +209,11 @@ Lightweight and efficient.
     - Highlight Cocoon Eggs summoned by the Boss with a configurable glow color.
     - Show lines from your Cursor to the Cocoon Eggs.
 
-**Dungeons**
+- Sven Packmaster (Tier V):
+    - Solve and target the correct Alpha Chief.
+    - Displays a line from the Cursor and Highlights the correct Alpha Chief.
+
+**Dungeons (Deprecated)**
 
 - Thorn - F4/M4 - Spirit Bear State: Kills/Total, Spawn Timer and Alive state.
 - Sadan - F6/M6 - Terracotta Timers.
@@ -208,11 +223,6 @@ Lightweight and efficient.
     - Dragons' colored boxes.
     - Target Line.
     - Last Breath Target.
-
-- Croesus:
-    - Highlight Opened Chests.
-    - Highlight Kismet Feather Available.
-    - Highlight No more Chests.
 
 **Misc**
 
@@ -225,8 +235,17 @@ Lightweight and efficient.
     - Eggs Finder Guess: Predict the location of Hoppity Eggs.
     - Unclaimed Eggs HUD: Display the status of Hoppity's Eggs.
     - Warn When Unclaimed: Warn when all 6 Eggs are ready to be found.
-- Show Hex Color on Dyed Items.
+- Skill Level & Overflow: Add more information to the Skills Menu, the skill's Real Level and a progress bar.
+- Hex Color on Dyed Items Tooltip.
+- Obtained Date Tooltip.
+- Sign Calculator (Math & Shorthand): Math Evaluation and number shorthand inside Signs.
+- Calendar and Events real date/time
 - Server Visit History: Display a message indicating when you were last on the server.
+- Auto Complete Commands:
+    - /warp <warp>
+    - /gfs <item>
+    - /bz <item>
+    - /call <contact name>
 - Party Commands (!warp, !coords, !dice, ..)
 - Search Bar Calculator from:
     - RoughlyEnoughItems (REI)
