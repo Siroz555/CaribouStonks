@@ -61,6 +61,7 @@ import fr.siroz.cariboustonks.features.stonks.CopyLowestBinFeature;
 import fr.siroz.cariboustonks.features.stonks.ItemValueViewerFeature;
 import fr.siroz.cariboustonks.features.stonks.StonksCommandFeature;
 import fr.siroz.cariboustonks.features.stonks.StonksFeature;
+import fr.siroz.cariboustonks.features.stonks.bazaar.BazaarOrderTrackerFeature;
 import fr.siroz.cariboustonks.features.stonks.tooltips.ItemValueTooltipFeature;
 import fr.siroz.cariboustonks.features.stonks.tooltips.NpcSellPriceTooltipFeature;
 import fr.siroz.cariboustonks.features.stonks.tooltips.auction.AuctionLowestBinTooltipFeature;
@@ -170,6 +171,7 @@ public final class FeatureManager {
 		registerFeature(new AuctionLowestBinTooltipFeature(2));
 		registerFeature(new ItemValueTooltipFeature(4));
 		registerFeature(new CopyLowestBinFeature());
+		registerFeature(new BazaarOrderTrackerFeature());
 		// UI
 		registerFeature(new QuickNavigationFeature());
 		registerFeature(new StoragePreviewFeature());
