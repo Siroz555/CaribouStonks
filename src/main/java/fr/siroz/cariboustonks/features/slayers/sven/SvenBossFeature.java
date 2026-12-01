@@ -160,8 +160,8 @@ public class SvenBossFeature extends Feature {
 	@EventHandler(event = "NetworkEvents.PARTICLE_RECEIVED_PACKET")
 	private void onParticlePacket(ClientboundLevelParticlesPacket packet) {
 		if (!possessing) return;
-		if (!packet.particle().getType().equals(ParticleTypes.SOUL)) return;
-		if (packet.count() != 2) return; // Des fois 3, mais je ne sais pas, marre de test
+		if (!packet.getParticle().getType().equals(ParticleTypes.SOUL)) return;
+		if (packet.getCount() != 2) return; // Des fois 3, mais je ne sais pas, marre de test
 
 		AlphaChief closest = null;
 		double best = SOUL_PARTICLE_RADIUS_SQR;
@@ -169,9 +169,9 @@ public class SvenBossFeature extends Feature {
 			if (chief.isStunned()) continue;
 
 			Vec3 position = chief.entity().position();
-			double dx = position.x - packet.x();
-			double dy = position.y + 0.5D - packet.y();
-			double dz = position.z - packet.z();
+			double dx = position.x - packet.getX();
+			double dy = position.y + 0.5D - packet.getY();
+			double dz = position.z - packet.getZ();
 			double distance = dx * dx + dy * dy + dz * dz;
 			if (distance <= best) {
 				best = distance;
