@@ -68,7 +68,9 @@ public class RareDropVisualEffectFeature extends Feature {
 		return switch (skyBlockItemId) {
 			case "SHARD_PARAGON" -> ItemUtil.createSkull(HeadTextures.SHARD_PARAGON);
 			case "SHARD_PRIMORDIAL" -> ItemUtil.createSkull(HeadTextures.SHARD_PRIMORDIAL);
+			case "SHARD_PACKMASTER" -> ItemUtil.createSkull(HeadTextures.PACKMASTER_SHARD);
 			case "HIGH_CLASS_ARCHFIEND_DICE" -> ItemUtil.createSkull(HeadTextures.HIGH_CLASS_ARCHFIEND_DICE);
+			case "PLASMA_NUCLEUS" -> new ItemStack(Items.DYE.purple());
 			default -> CaribouStonks.skyBlock().getHypixelDataSource().getItemStack(skyBlockItemId);
 		};
 	}
@@ -117,10 +119,16 @@ public class RareDropVisualEffectFeature extends Feature {
 		RARE_DROP_ITEMS.put("Shriveled Wasp", "SHRIVELED_WASP");
 		RARE_DROP_ITEMS.put("Ensnared Snail", "ENSNARED_SNAIL");
 		RARE_DROP_ITEMS.put("Digested Mosquito", "DIGESTED_MOSQUITO");
-		RARE_DROP_ITEMS.put("Primordial", "SHARD_PRIMORDIAL");
+		RARE_DROP_ITEMS.put("Primordial Shard", "SHARD_PRIMORDIAL");
 		RARE_DROP_ITEMS.put("Primordial Eye", "PRIMORDIAL_EYE");
 		// Slayer - Wolf
 		RARE_DROP_ITEMS.put("Overflux Capacitor", "OVERFLUX_CAPACITOR");
+		RARE_DROP_ITEMS.put("Packmaster Shard", "SHARD_PACKMASTER");
+		RARE_DROP_ITEMS.put("Nature Spirit", "NATURE_SPIRIT");
+		RARE_DROP_ITEMS.put("Pointy Eye", "POINTY_EYE");
+		RARE_DROP_ITEMS.put("Soul of the Omega", "SOUL_OF_THE_OMEGA");
+		RARE_DROP_ITEMS.put("Ever Regenerating Heart", "EVER_REGENERATING_HEART");
+		RARE_DROP_ITEMS.put("Plasma Nucleus", "PLASMA_NUCLEUS");
 		// Slayer - Enderman
 		RARE_DROP_ITEMS.put("Summoning Eye", "SUMMONING_EYE");
 		RARE_DROP_ITEMS.put("End Stone Idol", "ENDSTONE_IDOL");
