@@ -237,10 +237,9 @@ public class GeneralCategory extends AbstractCategory {
 						// Bazaar
 						.option(LabelOption.create(Component.literal("| Bazaar").withStyle(ChatFormatting.BOLD)))
 						.option(Option.<Boolean>createBuilder()
-								.available(false)
-								.name(Component.literal("Orders Tracker"))
+								.name(Component.literal("Bazaar - Manage Orders Tracker"))
 								.description(OptionDescription.of(
-										Component.literal("When you create an order, this allows you to track it: if you get outbid in the order list, you'll get a notification with information about the current market status.")))
+										Component.literal("Displays Icons in the Bazaar's Manage Orders Menu to make it easier to track orders that have been filled, partially filled or in expiration/have expired.")))
 								.binding(defaults.general.stonks.bazaarOrderTracker,
 										() -> current.general.stonks.bazaarOrderTracker,
 										newValue -> current.general.stonks.bazaarOrderTracker = newValue)
