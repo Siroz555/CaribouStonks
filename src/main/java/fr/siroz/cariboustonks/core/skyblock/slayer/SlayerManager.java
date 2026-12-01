@@ -49,6 +49,7 @@ public final class SlayerManager {
 	private static final String QUEST_FAILED = "SLAYER QUEST FAILED!";
 	private static final String QUEST_STARTED = "SLAYER QUEST STARTED!";
 	private static final String BOSS_SLAIN = "NICE! SLAYER BOSS SLAIN!";
+	private static final String BOSS_COCOONED = "YOU COCOONED YOUR SLAYER BOSS";
 	private static final String QUEST_COMPLETE = "SLAYER QUEST COMPLETE!";
 	private static final String SCOREBOARD_BOSS_SPAWNED = "Slay the boss!";
 
@@ -193,7 +194,7 @@ public final class SlayerManager {
 					SkyBlockEvents.SLAYER_BOSS_END_EVENT.invoker().onEnd(quest.getSlayerType(), quest.getSlayerTier(), bossFight.getBossSpawnTime());
 				}
 			}
-			case QUEST_COMPLETE -> {
+			case QUEST_COMPLETE, BOSS_COCOONED -> {
 				if (quest != null && bossFight != null && !bossFight.isSlain()) {
 					SkyBlockEvents.SLAYER_BOSS_END_EVENT.invoker().onEnd(quest.getSlayerType(), quest.getSlayerTier(), bossFight.getBossSpawnTime());
 				}
