@@ -32,8 +32,8 @@ public enum SlayerType {
 	WOLF(
 			EntityTypes.WOLF,
 			"Sven Packmaster",
-			List.of("Pack Enforcer", "Sven Follower", "Sven Alpha"),
-			List.of(), // Pas de T5
+			List.of("Pack Enforcer", "Sven Follower", "Sven Alpha", "Follower Soul"),
+			List.of(), // Tous des Wolf (variants) en T5
 			new int[]{5, 25, 100, 500, 1500},
 			new ItemStack(Items.MUTTON)
 	),

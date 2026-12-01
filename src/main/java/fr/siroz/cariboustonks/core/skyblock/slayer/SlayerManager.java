@@ -43,8 +43,8 @@ public final class SlayerManager {
 
 	private static final Minecraft CLIENT = Minecraft.getInstance();
 
-	private static final Pattern SLAYER_PATTERN = Pattern.compile("Revenant Horror|Atoned Horror|Tarantula Broodfather|Sven Packmaster|Voidgloom Seraph|Inferno Demonlord|Bloodfiend");
-	private static final Pattern SLAYER_TIER_PATTERN = Pattern.compile("^(Revenant Horror|Tarantula Broodfather|Sven Packmaster|Voidgloom Seraph|Inferno Demonlord|Riftstalker Bloodfiend)\\s+(I|II|III|IV|V)$");
+	private static final Pattern SLAYER_PATTERN = Pattern.compile("Revenant Horror|Atoned Horror|Tarantula Broodfather|Sven Packmaster|Packmaster Soul|Voidgloom Seraph|Inferno Demonlord|Bloodfiend");
+	private static final Pattern SLAYER_TIER_PATTERN = Pattern.compile("^(Revenant Horror|Tarantula Broodfather|Sven Packmaster|Packmaster Soul|Voidgloom Seraph|Inferno Demonlord|Riftstalker Bloodfiend)\\s+(I|II|III|IV|V)$");
 	private static final String QUEST_CANCELLED = "Your Slayer Quest has been cancelled!";
 	private static final String QUEST_FAILED = "SLAYER QUEST FAILED!";
 	private static final String QUEST_STARTED = "SLAYER QUEST STARTED!";

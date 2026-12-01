@@ -77,6 +77,8 @@ public interface SkyBlockConstants {
 		map.put("THORNS", Map.of(4, "PRICKLY_CREEPER"));
 		map.put("FOREST_PLEDGE", Map.of(6, "WATER_HYACINTH"));
 		map.put("KARMA", Map.of(6, "DISTANT_ECHO"));
+		map.put("CRITICAL", Map.of(7, "POINTY_EYE"));
+		map.put("BUTCHER", Map.of(7, "NATURE_SPIRIT"));
 	}));
 
 	/**
