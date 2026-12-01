@@ -41,6 +41,9 @@ public class SlayerConfig {
 	@SerialEntry
 	public TarantulaBoss tarantulaBoss = new TarantulaBoss();
 
+	@SerialEntry
+	public SvenBoss svenBoss = new SvenBoss();
+
 	public static class StatsHud implements HudConfig {
 
 		@SerialEntry
@@ -114,5 +117,14 @@ public class SlayerConfig {
 
 		@SerialEntry
 		public boolean showCursorLineToBossEggs = false;
+	}
+
+	public static class SvenBoss {
+
+		@SerialEntry
+		public boolean alphaChiefSolver = false;
+
+		@SerialEntry
+		public Color alphaChiefSolverColor = Colors.GREEN.toAwtColor();
 	}
 }
