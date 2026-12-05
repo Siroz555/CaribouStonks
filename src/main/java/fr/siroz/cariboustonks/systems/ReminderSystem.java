@@ -29,6 +29,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import net.minecraft.client.Minecraft;
 import org.jspecify.annotations.NonNull;
 
 /**
@@ -344,7 +345,7 @@ public final class ReminderSystem implements System {
 		if (component == null) return;
 
 		try {
-			component.handlePreExpiration(obj);
+			Minecraft.getInstance().schedule(() -> component.handlePreExpiration(obj));
 
 			if (DeveloperTools.isInDevelopment()) {
 				CaribouStonks.LOGGER.info("[ReminderSystem] Pre-notification triggered for: {}", obj.id());
@@ -362,7 +363,7 @@ public final class ReminderSystem implements System {
 		}
 
 		try {
-			component.handleExpiration(obj);
+			Minecraft.getInstance().schedule(() -> component.handleExpiration(obj));
 
 			if (DeveloperTools.isInDevelopment()) {
 				CaribouStonks.LOGGER.info("[ReminderSystem] Reminder expired: {} (type: {})", obj.id(), obj.type());

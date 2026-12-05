@@ -47,7 +47,7 @@ public enum IslandType {
 	/**
 	 * Gold Mine
 	 */
-	GOLD_MINE("mining_1", "Gold Mine"),
+	GOLD_MINE("mining_1", "Golemforge"),
 
 	/**
 	 * Deep Caverns
