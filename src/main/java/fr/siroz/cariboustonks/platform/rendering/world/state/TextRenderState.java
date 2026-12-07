@@ -1,13 +1,12 @@
 package fr.siroz.cariboustonks.platform.rendering.world.state;
 
-import net.minecraft.client.gui.Font;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.util.FormattedCharSequence;
+import org.joml.Matrix4fc;
 
 public record TextRenderState(
-        Font.PreparedText preparedText,
-        Vec3 pos,
-        float scale,
-        float offsetY,
-        boolean throughBlocks
+		FormattedCharSequence text,
+		Matrix4fc matrix,
+		float offsetX,
+		float offsetY
 ) {
 }

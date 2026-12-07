@@ -13,7 +13,6 @@ import fr.siroz.cariboustonks.platform.rendering.world.renderer.FilledBoxFeature
 import fr.siroz.cariboustonks.platform.rendering.world.renderer.LinesFeatureRenderer;
 import fr.siroz.cariboustonks.platform.rendering.world.renderer.OutlineBoxFeatureRenderer;
 import fr.siroz.cariboustonks.platform.rendering.world.renderer.QuadFeatureRenderer;
-import fr.siroz.cariboustonks.platform.rendering.world.renderer.TextFeatureRenderer;
 import fr.siroz.cariboustonks.platform.rendering.world.renderer.TextureFeatureRenderer;
 import fr.siroz.cariboustonks.platform.rendering.world.renderer.ThickCircleFeatureRenderer;
 import fr.siroz.cariboustonks.platform.rendering.world.state.BeamRenderState;
@@ -40,6 +39,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.state.BeaconRenderState;
 import net.minecraft.client.renderer.culling.Frustum;
+import net.minecraft.client.renderer.feature.TextFeatureRenderer;
 import net.minecraft.client.renderer.feature.submit.SubmitNode;
 import net.minecraft.client.renderer.feature.submit.TranslucentSubmit;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -47,11 +47,13 @@ import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.CommonColors;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix4f;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -92,7 +94,6 @@ public final class CaribouWorldRenderer {
 		FeatureRendererRegistry.register(LinesFeatureRenderer.TYPE, LinesFeatureRenderer::new);
 		FeatureRendererRegistry.register(OutlineBoxFeatureRenderer.TYPE, OutlineBoxFeatureRenderer::new);
 		FeatureRendererRegistry.register(QuadFeatureRenderer.TYPE, QuadFeatureRenderer::new);
-		FeatureRendererRegistry.register(TextFeatureRenderer.TYPE, TextFeatureRenderer::new);
 		FeatureRendererRegistry.register(TextureFeatureRenderer.TYPE, TextureFeatureRenderer::new);
 		FeatureRendererRegistry.register(ThickCircleFeatureRenderer.TYPE, ThickCircleFeatureRenderer::new);
 	}
@@ -177,12 +178,19 @@ public final class CaribouWorldRenderer {
 		@Override
 		public void submitText(@NonNull FormattedCharSequence text, @NonNull Vec3 position, float scale, float offsetY, boolean throughBlocks) {
 			if (frozen) return;
+			if (levelRenderState == null) return;
 
 			Font textRenderer = Minecraft.getInstance().font;
 			float offsetX = -textRenderer.width(text) / 2f;
-			Font.PreparedText preparedText = textRenderer.prepareText(text, offsetX, offsetY, 0xFFFFFFFF, false, false, 0);
+			scale *= 0.025f;
 
-			TextRenderState state = new TextRenderState(preparedText, position, scale * 0.025f, offsetY, throughBlocks);
+			CameraRenderState camera = levelRenderState.cameraRenderState;
+			Matrix4f positionMatrix = new Matrix4f()
+					.translate((float) (position.x() - camera.pos.x()), (float) (position.y() - camera.pos.y()), (float) (position.z() - camera.pos.z()))
+					.rotate(camera.orientation)
+					.scale(scale, -scale, scale);
+
+			TextRenderState state = new TextRenderState(text, positionMatrix, offsetX, offsetY);
 			textStates.add(state, throughBlocks);
 		}
 
@@ -305,15 +313,15 @@ public final class CaribouWorldRenderer {
 
 			// States avec 2 flags (normal && throughBlocks)
 
-			submitPair(collector, beamStates, camera, NORMAL_PHASE, BeamFeatureRenderer.Submit::new);
-			submitPair(collector, circleStates, camera, NORMAL_PHASE, CircleFeatureRenderer.Submit::new);
-			submitPair(collector, thickCircleStates, camera, NORMAL_PHASE, ThickCircleFeatureRenderer.Submit::new);
-			submitPair(collector, quadStates, camera, NORMAL_PHASE, QuadFeatureRenderer.Submit::new);
-			submitPair(collector, filledBoxStates, camera, NORMAL_PHASE, FilledBoxFeatureRenderer.Submit::new);
-			submitPair(collector, outlineBoxStates, camera, NORMAL_PHASE, OutlineBoxFeatureRenderer.Submit::new);
-			submitPair(collector, linesStates, camera, NORMAL_PHASE, LinesFeatureRenderer.Submit::new);
-			submitPair(collector, textStates, camera, TEXTS_PHASE, TextFeatureRenderer.Submit::new);
-			submitPair(collector, textureStates, camera, NORMAL_PHASE, TextureFeatureRenderer.Submit::new);
+			submitPair(collector, beamStates, camera, BeamFeatureRenderer.Submit::new);
+			submitPair(collector, circleStates, camera, CircleFeatureRenderer.Submit::new);
+			submitPair(collector, thickCircleStates, camera, ThickCircleFeatureRenderer.Submit::new);
+			submitPair(collector, quadStates, camera, QuadFeatureRenderer.Submit::new);
+			submitPair(collector, filledBoxStates, camera, FilledBoxFeatureRenderer.Submit::new);
+			submitPair(collector, outlineBoxStates, camera, OutlineBoxFeatureRenderer.Submit::new);
+			submitPair(collector, linesStates, camera, LinesFeatureRenderer.Submit::new);
+			submitPair(collector, textureStates, camera, TextureFeatureRenderer.Submit::new);
+			submitTextPair(collector, textStates);
 
 			// States avec 1 flag (normal || throughBlocks)
 
@@ -329,14 +337,30 @@ public final class CaribouWorldRenderer {
 				@NonNull SubmitNodeCollector collector,
 				@NonNull RenderBucket<S> bucket,
 				@NonNull CameraRenderState cameraState,
-				@NonNull SubmitRenderPhase<? super T> normalPhase,
 				@NonNull SubmitFactory<S, T> factory
 		) {
 			if (!bucket.normal.isEmpty()) {
-				collector.submitCustom(normalPhase, factory.create(bucket.normal, cameraState, false));
+				collector.submitCustom(NORMAL_PHASE, factory.create(bucket.normal, cameraState, false));
 			}
 			if (!bucket.throughBlocks.isEmpty()) {
 				collector.submitCustom(SEE_THROUGH_PHASE, factory.create(bucket.throughBlocks, cameraState, true));
+			}
+		}
+
+		private void submitTextPair(@NonNull SubmitNodeCollector collector, @NonNull RenderBucket<TextRenderState> textBucket) {
+			if (!textBucket.normal.isEmpty()) {
+				submitTextStates(collector, textBucket.normal, Font.DisplayMode.NORMAL);
+			}
+			if (!textBucket.throughBlocks.isEmpty()) {
+				submitTextStates(collector, textBucket.throughBlocks, Font.DisplayMode.SEE_THROUGH);
+			}
+ 		}
+
+		private void submitTextStates(SubmitNodeCollector collector, List<TextRenderState> states, Font.DisplayMode displayMode) {
+			for (TextRenderState state : states) {
+				TextFeatureRenderer.Content content = new TextFeatureRenderer.Content.Text(state.offsetX(), state.offsetY(), state.text(), false, CommonColors.WHITE, 0, 0);
+				TextFeatureRenderer.Submit node = new TextFeatureRenderer.Submit(state.matrix(), displayMode, RenderUtil.FULL_BRIGHT, content);
+				collector.submitCustom(TEXTS_PHASE, node);
 			}
 		}
 

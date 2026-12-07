@@ -6,6 +6,7 @@ import fr.siroz.cariboustonks.platform.context.ClientContext;
 import fr.siroz.cariboustonks.platform.rendering.world.WorldRenderer;
 import fr.siroz.cariboustonks.util.MinecraftUtil;
 import fr.siroz.cariboustonks.util.render.RenderUtil;
+import net.minecraft.ChatFormatting;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,6 +18,11 @@ import net.minecraft.world.phys.Vec3;
 class DebugWorldRenderer {
 
 	public void render(WorldRenderer renderer) {
+		renderer.submitText(
+				Component.literal("CaribouStonks " + SharedConstants.getCurrentVersion().name()).withStyle(ChatFormatting.RED),
+				new Vec3(64, 133, 213), 1.3f,
+				false
+		);
 		renderer.submitText(
 				Component.nullToEmpty("CaribouStonks " + SharedConstants.getCurrentVersion().name()),
 				new Vec3(64, 135, 213), 1.3f,
