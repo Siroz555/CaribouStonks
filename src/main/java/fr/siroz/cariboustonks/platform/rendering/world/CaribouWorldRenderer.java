@@ -347,20 +347,20 @@ public final class CaribouWorldRenderer {
 			}
 		}
 
-		private void submitTextPair(@NonNull SubmitNodeCollector collector, @NonNull RenderBucket<TextRenderState> textBucket) {
-			if (!textBucket.normal.isEmpty()) {
-				submitTextStates(collector, textBucket.normal, Font.DisplayMode.NORMAL);
+		private void submitTextPair(@NonNull SubmitNodeCollector collector, @NonNull RenderBucket<TextRenderState> bucket) {
+			if (!bucket.normal.isEmpty()) {
+				submitTextStates(collector, TEXTS_PHASE, bucket.normal, Font.DisplayMode.NORMAL);
 			}
-			if (!textBucket.throughBlocks.isEmpty()) {
-				submitTextStates(collector, textBucket.throughBlocks, Font.DisplayMode.SEE_THROUGH);
+			if (!bucket.throughBlocks.isEmpty()) {
+				submitTextStates(collector, SEE_THROUGH_PHASE, bucket.throughBlocks, Font.DisplayMode.SEE_THROUGH);
 			}
  		}
 
-		private void submitTextStates(SubmitNodeCollector collector, List<TextRenderState> states, Font.DisplayMode displayMode) {
+		private void submitTextStates(SubmitNodeCollector collector, SubmitRenderPhase<? super TranslucentSubmit> phase, List<TextRenderState> states, Font.DisplayMode displayMode) {
 			for (TextRenderState state : states) {
 				TextFeatureRenderer.Content content = new TextFeatureRenderer.Content.Text(state.offsetX(), state.offsetY(), state.text(), false, CommonColors.WHITE, 0, 0);
 				TextFeatureRenderer.Submit node = new TextFeatureRenderer.Submit(state.matrix(), displayMode, RenderUtil.FULL_BRIGHT, content);
-				collector.submitCustom(TEXTS_PHASE, node);
+				collector.submitCustom(phase, node);
 			}
 		}
 
