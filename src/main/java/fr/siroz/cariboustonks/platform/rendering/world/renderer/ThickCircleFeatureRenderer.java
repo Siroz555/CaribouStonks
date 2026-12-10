@@ -22,9 +22,9 @@ public final class ThickCircleFeatureRenderer extends AbstractFeatureRenderer<Th
 					.translate((float) -submit.camera().pos.x, (float) -submit.camera().pos.y, (float) -submit.camera().pos.z);
 
 			for (ThickCircleRenderState state : submit.states()) {
-				VertexConsumer builder = this.getVertexBuilder(submit.throughBlocks()
-						? CaribouRenderPipelines.CIRCLE_THROUGH_BLOCKS
-						: CaribouRenderPipelines.CIRCLE
+				VertexConsumer builder = this.getVertexBuilder(
+						submit.throughBlocks() ? CaribouRenderPipelines.CIRCLE_THROUGH_BLOCKS : CaribouRenderPipelines.CIRCLE,
+						CaribouRenderPipelines.OIT_CIRCLE
 				);
 
 				Vec3 centerTopPos = state.center().add(0, state.thickness(), 0);

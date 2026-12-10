@@ -22,9 +22,9 @@ public final class OutlineBoxFeatureRenderer extends AbstractFeatureRenderer<Out
 					.translate((float) -submit.camera().pos.x, (float) -submit.camera().pos.y, (float) -submit.camera().pos.z);
 
 			for (OutlineBoxRenderState state : submit.states()) {
-				VertexConsumer builder = this.getVertexBuilder(submit.throughBlocks()
-						? CaribouRenderPipelines.LINES_THROUGH_BLOCKS
-						: RenderPipelines.LINES
+				VertexConsumer builder = this.getVertexBuilder(
+						submit.throughBlocks() ? CaribouRenderPipelines.LINES_THROUGH_BLOCKS : RenderPipelines.LINES,
+						RenderPipelines.OIT_LINES_TRANSLUCENT
 				);
 
 				float minX = (float) state.box().minX;

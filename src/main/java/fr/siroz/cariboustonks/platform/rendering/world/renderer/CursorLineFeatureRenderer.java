@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import fr.siroz.cariboustonks.platform.rendering.CaribouRenderPipelines;
 import fr.siroz.cariboustonks.platform.rendering.world.state.CursorLineRenderState;
 import java.util.List;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.feature.FeatureFrameContext;
 import net.minecraft.client.renderer.feature.FeatureRendererType;
 import net.minecraft.client.renderer.feature.submit.TranslucentSubmit;
@@ -23,7 +24,10 @@ public final class CursorLineFeatureRenderer extends AbstractFeatureRenderer<Cur
 					.translate((float) -submit.camera().pos.x, (float) -submit.camera().pos.y, (float) -submit.camera().pos.z);
 
 			for (CursorLineRenderState state : submit.states()) {
-				VertexConsumer builder = this.getVertexBuilder(CaribouRenderPipelines.LINES_THROUGH_BLOCKS);
+				VertexConsumer builder = this.getVertexBuilder(
+						CaribouRenderPipelines.LINES_THROUGH_BLOCKS,
+						RenderPipelines.OIT_LINES_TRANSLUCENT
+				);
 
 				Vec3 point = state.point();
 				Vec3 cameraPoint = submit.camera().pos.add(new Vec3(submit.camera().orientation.transform(new Vector3f(0, 0, -1))));

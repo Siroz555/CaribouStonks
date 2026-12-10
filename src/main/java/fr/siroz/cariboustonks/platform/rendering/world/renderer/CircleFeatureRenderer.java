@@ -21,9 +21,9 @@ public final class CircleFeatureRenderer extends AbstractFeatureRenderer<CircleF
 					.translate((float) -submit.camera().pos.x, (float) -submit.camera().pos.y, (float) -submit.camera().pos.z);
 
 			for (CircleRenderState state : submit.states()) {
-				VertexConsumer builder = this.getVertexBuilder(submit.throughBlocks()
-						? CaribouRenderPipelines.CIRCLE_THROUGH_BLOCKS
-						: CaribouRenderPipelines.CIRCLE
+				VertexConsumer builder = this.getVertexBuilder(
+						submit.throughBlocks() ? CaribouRenderPipelines.CIRCLE_THROUGH_BLOCKS : CaribouRenderPipelines.CIRCLE,
+						CaribouRenderPipelines.OIT_CIRCLE
 				);
 
 				// 5% du rayon (0.05) | min : 0.01f (trop faible) | max : 0.95 (la quasi-totalité du cercle)

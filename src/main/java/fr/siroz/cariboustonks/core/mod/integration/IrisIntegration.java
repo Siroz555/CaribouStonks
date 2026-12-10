@@ -34,18 +34,16 @@ public final class IrisIntegration {
 	 */
 	public static void assignPipelines() {
 		if (IRIS_ENABLED) {
-			// assignPipeline(RenderPipelines.DEBUG_FILLED_BOX, "BASIC");
 			assignPipeline(CaribouRenderPipelines.BEAM, "BASIC");
 			assignPipeline(CaribouRenderPipelines.BEAM_THROUGH_BLOCKS, "BASIC");
-			assignPipeline(CaribouRenderPipelines.FILLED, "BASIC");
 			assignPipeline(CaribouRenderPipelines.FILLED_THROUGH_BLOCKS, "BASIC");
 			assignPipeline(CaribouRenderPipelines.LINE_STRIP, "LINES");
 			assignPipeline(CaribouRenderPipelines.LINES_THROUGH_BLOCKS, "LINES");
+			assignPipeline(CaribouRenderPipelines.CIRCLE, "BASIC");
+			assignPipeline(CaribouRenderPipelines.CIRCLE_THROUGH_BLOCKS, "BASIC");
 			assignPipeline(CaribouRenderPipelines.QUADS_THROUGH_BLOCKS, "BASIC");
 			assignPipeline(CaribouRenderPipelines.TEXTURE, "TEXTURED");
 			assignPipeline(CaribouRenderPipelines.TEXTURE_THROUGH_BLOCKS, "TEXTURED");
-			assignPipeline(CaribouRenderPipelines.CIRCLE, "BASIC");
-			assignPipeline(CaribouRenderPipelines.CIRCLE_THROUGH_BLOCKS, "BASIC");
 		}
 	}
 
@@ -61,10 +59,8 @@ public final class IrisIntegration {
 			Objects.requireNonNull(REGISTER_PIPELINE, "Iris register pipeline handle must be present to assign a pipeline.");
 			Objects.requireNonNull(GET_IRIS_PROGRAM, "Iris Program handle must be present to assign a pipeline.");
 			REGISTER_PIPELINE.invoke(GET_IRIS_API.invoke(), pipeline, GET_IRIS_PROGRAM.invoke(irisProgramName));
-		} catch (IllegalStateException _) {
-			// The pipeline was probably already registered
 		} catch (Throwable ex) {
-			CaribouStonks.LOGGER.error("[IrisCompatibility] Failed to assign pipeline {} to {}.", pipeline.getLocation(), irisProgramName, ex);
+			CaribouStonks.LOGGER.error("[IrisIntegration] Failed to assign pipeline {} to {}.", pipeline.getLocation(), irisProgramName, ex);
 		}
 	}
 

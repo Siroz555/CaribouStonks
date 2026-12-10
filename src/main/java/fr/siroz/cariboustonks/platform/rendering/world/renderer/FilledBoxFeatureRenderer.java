@@ -22,10 +22,9 @@ public final class FilledBoxFeatureRenderer extends AbstractFeatureRenderer<Fill
 					.translate((float) -submit.camera().pos.x, (float) -submit.camera().pos.y, (float) -submit.camera().pos.z);
 
 			for (FilledBoxRenderState state : submit.states()) {
-				// SIROZ-NOTE:: Encore des pt1 de triangle
-				VertexConsumer builder = this.getVertexBuilder(submit.throughBlocks()
-						? CaribouRenderPipelines.FILLED_THROUGH_BLOCKS
-						: RenderPipelines.DEBUG_FILLED_BOX // CaribouRenderPipelines.FILLED
+				VertexConsumer builder = this.getVertexBuilder(
+						submit.throughBlocks() ? CaribouRenderPipelines.FILLED_THROUGH_BLOCKS : RenderPipelines.DEBUG_FILLED_BOX,
+						RenderPipelines.OIT_DEBUG_FILLED_BOX
 				);
 
 				float minX = (float) state.minX();

@@ -32,6 +32,8 @@ import java.util.ArrayList;
 import java.util.List;
 import net.fabricmc.fabric.api.client.rendering.v1.FeatureRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.SubmitRenderPhase;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Minecraft;
@@ -61,9 +63,11 @@ import org.jspecify.annotations.Nullable;
  * Point d'entrée unique pour gérer les rendu du Mod, sous facade static.
  * Permettant le câblage des hooks Fabric/Mixin et de "gérer" le coté worker stateful du dispatcher.
  * <p>
- * L'Event Fabric LevelRenderEvents.COLLECT_SUBMITS est utilisé pour dispatch les
- * FeatureRenderer du Mod, pas d'utilisation de LevelExtractionEvents pour éviter
- * une surcouche de listeners qui ne sert à rien, tant que le Mixin suit entre version de MC.
+ * Note : Aucun rendu Gizmos dans le Mod, donc la phase alwaysOnTopGizmos n'est pas utilisée.
+ * Using TranslucentSubmit + seeThrough Phase pour un "rendering correct", comme en Vanilla en suivant l'ordre.
+ * <p>
+ * La Phase afterTerrain peut être utilisé pour tous les rendus,
+ * car les pipelines avec un empty DepthStencilState traite les state avec through.
  */
 public final class CaribouWorldRenderer {
 	private static final WorldRendererImpl worldRenderer = new WorldRendererImpl();
@@ -84,6 +88,7 @@ public final class CaribouWorldRenderer {
 	 * Init
 	 */
 	public static void bootstrap() {
+		LevelExtractionEvents.END_EXTRACTION.register(CaribouWorldRenderer::extract);
 		LevelRenderEvents.COLLECT_SUBMITS.register(CaribouWorldRenderer::dispatchSubmits);
 
 		FeatureRendererRegistry.register(BeamFeatureRenderer.TYPE, BeamFeatureRenderer::new);
@@ -98,14 +103,8 @@ public final class CaribouWorldRenderer {
 		FeatureRendererRegistry.register(ThickCircleFeatureRenderer.TYPE, ThickCircleFeatureRenderer::new);
 	}
 
-	/**
-	 * >>> <b>MIXIN</b> <<<
-	 *
-	 * @param levelRenderState levelRenderState
-	 * @param frustum          frustum
-	 */
-	public static void extract(LevelRenderState levelRenderState, Frustum frustum) {
-		worldRenderer.begin(levelRenderState, frustum);
+	private static void extract(LevelExtractionContext context) {
+		worldRenderer.begin(context.levelState(), context.levelState().cameraRenderState.cullFrustum);
 		RenderEvents.WORLD_RENDER_EVENT.invoker().onWorldRender(worldRenderer);
 		worldRenderer.end();
 	}

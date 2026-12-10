@@ -22,7 +22,6 @@
     "HudMixin",
     "InventoryScreenMixin",
     "ItemStackMixin",
-    "LevelExtractorMixin",
     "LevelLoadingScreenMixin",
     "LivingEntityMixin",
     "LivingEntityRendererMixin",

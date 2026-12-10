@@ -23,9 +23,9 @@ public final class QuadFeatureRenderer extends AbstractFeatureRenderer<QuadFeatu
 					.translate((float) -submit.camera().pos.x, (float) -submit.camera().pos.y, (float) -submit.camera().pos.z);
 
 			for (QuadRenderState state : submit.states()) {
-				VertexConsumer builder = this.getVertexBuilder(submit.throughBlocks()
-						? CaribouRenderPipelines.QUADS_THROUGH_BLOCKS
-						: RenderPipelines.DEBUG_QUADS
+				VertexConsumer builder = this.getVertexBuilder(
+						submit.throughBlocks() ? CaribouRenderPipelines.QUADS_THROUGH_BLOCKS : RenderPipelines.DEBUG_QUADS,
+						RenderPipelines.OIT_DEBUG_QUADS
 				);
 
 				Vec3[] points = state.points();

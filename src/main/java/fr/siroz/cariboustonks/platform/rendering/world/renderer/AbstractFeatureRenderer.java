@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.StagedVertexBuffer;
 import net.minecraft.client.renderer.feature.FeatureFrameContext;
 import net.minecraft.client.renderer.feature.FeatureRenderer;
 import net.minecraft.client.renderer.feature.submit.SubmitNode;
+import net.minecraft.client.renderer.oit.OitPipelineSet;
 import net.minecraft.client.renderer.oit.OitStage;
 import org.joml.Matrix4fStack;
 import org.jspecify.annotations.NonNull;
@@ -28,20 +29,27 @@ public abstract class AbstractFeatureRenderer<Submit extends SubmitNode> impleme
 	protected abstract void buildGroup(FeatureFrameContext context, List<Submit> submits);
 
 	@NonNull
-	protected final VertexConsumer getVertexBuilder(RenderPipeline pipeline) {
-		return currentGroup().getVertexBuilder(pipeline, TextureSetup.noTexture());
+	protected final VertexConsumer getVertexBuilder(RenderPipeline pipeline, OitPipelineSet oitPipelineSet) {
+		return currentGroup().getVertexBuilder(pipeline, oitPipelineSet, TextureSetup.noTexture());
 	}
 
 	@NonNull
-	protected final VertexConsumer getVertexBuilder(RenderPipeline pipeline, TextureSetup textureSetup) {
-		return currentGroup().getVertexBuilder(pipeline, textureSetup);
+	protected final VertexConsumer getVertexBuilder(RenderPipeline pipeline, OitPipelineSet oitPipelineSet, TextureSetup textureSetup) {
+		return currentGroup().getVertexBuilder(pipeline, oitPipelineSet, textureSetup);
 	}
 
 	@Override
 	public final void prepareGroup(@NonNull FeatureFrameContext context, @NonNull List<Submit> submits, boolean strictlyOrdered) {
 		currentGroup = new Group(context.stagedVertexBuffer(), !strictlyOrdered);
 		buildGroup(context, submits);
-		groups.add(this.currentGroup);
+		groups.add(currentGroup);
+
+		for (Group group : groups) {
+			for (StagedVertexBuffer.Draw draw : group.draws) {
+				context.stagedVertexBuffer().requestIndexCount(draw);
+			}
+		}
+
 		currentGroup = null;
 	}
 
@@ -50,10 +58,9 @@ public abstract class AbstractFeatureRenderer<Submit extends SubmitNode> impleme
 		Group group = groups.get(groupIndex);
 
 		applyViewOffsetZLayering();
+		RenderSystem.bindDefaultUniforms(renderPass);
 
 		GpuBufferSlice dynamicTransforms = RenderSystem.getDynamicUniforms().writeTransform(RenderSystem.getModelViewMatrixCopy());
-
-		RenderSystem.bindDefaultUniforms(renderPass);
 		renderPass.setUniform("DynamicTransforms", dynamicTransforms);
 
 		for (int i = 0; i < group.draws.size(); i++) {
@@ -61,7 +68,8 @@ public abstract class AbstractFeatureRenderer<Submit extends SubmitNode> impleme
 			StagedVertexBuffer.ExecuteInfo info = context.stagedVertexBuffer().getExecuteInfo(group.draws.get(i));
 
 			if (info != null) {
-				executeDraw(renderPass, draw, info);
+				RenderPipeline pipeline = (stage == null) ? draw.pipeline() : draw.oitPipelineSet().getPipeline(stage);
+				executeDraw(renderPass, pipeline, draw, info);
 			}
 		}
 
@@ -77,8 +85,8 @@ public abstract class AbstractFeatureRenderer<Submit extends SubmitNode> impleme
 		return Objects.requireNonNull(currentGroup, "Not preparing group");
 	}
 
-	private static void executeDraw(RenderPass renderPass, PreparedDraw draw, StagedVertexBuffer.ExecuteInfo info) {
-		renderPass.setPipeline(RenderSystem.getCompiledPipeline(draw.pipeline()));
+	private static void executeDraw(RenderPass renderPass, RenderPipeline pipeline, PreparedDraw draw, StagedVertexBuffer.ExecuteInfo info) {
+		renderPass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
 
 		if (draw.textureSetup().texure0() != null) {
 			// Sampler0 is used for normal texture inputs in shaders
@@ -117,6 +125,7 @@ public abstract class AbstractFeatureRenderer<Submit extends SubmitNode> impleme
 		private final List<StagedVertexBuffer.Draw> draws = new ArrayList<>();
 		private final List<PreparedDraw> preparedDraws = new ArrayList<>();
 		private @Nullable RenderPipeline lastPipeline;
+		private @Nullable OitPipelineSet lastOitPipelineSet;
 		private @Nullable TextureSetup lastTextureSetup;
 		private StagedVertexBuffer.@Nullable Draw lastDraw;
 
@@ -125,18 +134,19 @@ public abstract class AbstractFeatureRenderer<Submit extends SubmitNode> impleme
 			this.canReorder = canReorder;
 		}
 
-		public @NonNull VertexConsumer getVertexBuilder(RenderPipeline pipeline, TextureSetup textureSetup) {
-			if (lastDraw == null || pipeline != lastPipeline || textureSetup != lastTextureSetup || !canConsolidateConsecutiveGeometry(pipeline)) {
-				lastDraw = getOrAddDraw(pipeline, textureSetup);
+		public @NonNull VertexConsumer getVertexBuilder(RenderPipeline pipeline, OitPipelineSet oitPipelineSet, TextureSetup textureSetup) {
+			if (lastDraw == null || pipeline != lastPipeline || oitPipelineSet != lastOitPipelineSet || textureSetup != lastTextureSetup || !canConsolidateConsecutiveGeometry(pipeline)) {
+				lastDraw = getOrAddDraw(pipeline, oitPipelineSet, textureSetup);
 				lastPipeline = pipeline;
+				lastOitPipelineSet = oitPipelineSet;
 				lastTextureSetup = textureSetup;
 			}
 
 			return stagedBuffer.getVertexBuilder(lastDraw);
 		}
 
-		private StagedVertexBuffer.Draw getOrAddDraw(RenderPipeline pipeline, TextureSetup textureSetup) {
-			PreparedDraw preparedPrimitiveDraw = new PreparedDraw(pipeline, textureSetup);
+		private StagedVertexBuffer.Draw getOrAddDraw(RenderPipeline pipeline, OitPipelineSet oitPipeline, TextureSetup textureSetup) {
+			PreparedDraw preparedPrimitiveDraw = new PreparedDraw(pipeline, oitPipeline, textureSetup);
 
 			int existingIndex = canReorder && canConsolidateConsecutiveGeometry(pipeline)
 					? preparedDraws.indexOf(preparedPrimitiveDraw)
@@ -161,6 +171,6 @@ public abstract class AbstractFeatureRenderer<Submit extends SubmitNode> impleme
 		}
 	}
 
-	private record PreparedDraw(RenderPipeline pipeline, TextureSetup textureSetup) {
+	private record PreparedDraw(RenderPipeline pipeline, OitPipelineSet oitPipelineSet, TextureSetup textureSetup) {
 	}
 }

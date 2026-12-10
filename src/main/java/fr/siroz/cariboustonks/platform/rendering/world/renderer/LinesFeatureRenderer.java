@@ -25,9 +25,9 @@ public final class LinesFeatureRenderer extends AbstractFeatureRenderer<LinesFea
 
 			for (LinesRenderState state : submit.states()) {
 
-				VertexConsumer builder = this.getVertexBuilder(submit.throughBlocks() ?
-						CaribouRenderPipelines.LINES_THROUGH_BLOCKS
-						: RenderPipelines.LINES
+				VertexConsumer builder = this.getVertexBuilder(
+						submit.throughBlocks() ? CaribouRenderPipelines.LINES_THROUGH_BLOCKS : RenderPipelines.LINES,
+						RenderPipelines.OIT_LINES_TRANSLUCENT
 				);
 
 				Vec3[] points = state.points();
