@@ -16,11 +16,7 @@ public final class ChatEvents {
 	/**
      * Called when the client received a message in the chat
      */
-    public static final Event<MessageReceive> MESSAGE_RECEIVE_EVENT = EventFactory.createArrayBacked(MessageReceive.class, listeners -> text -> {
-        for (MessageReceive listener : listeners) {
-            listener.onMessage(text);
-        }
-    });
+    public static final Event<MessageReceive> MESSAGE_RECEIVE_EVENT = EventFactory.create(MessageReceive.class);
 
     @FunctionalInterface
     public interface MessageReceive {

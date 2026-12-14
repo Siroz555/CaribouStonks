@@ -19,11 +19,7 @@ public final class RenderEvents {
 	 * <p>
 	 * {@link WorldRenderer} is provided as parameter.
 	 */
-	public static final Event<WorldRender> WORLD_RENDER_EVENT = EventFactory.createArrayBacked(WorldRender.class, listeners -> renderer -> {
-		for (WorldRender listener : listeners) {
-			listener.onWorldRender(renderer);
-		}
-	});
+	public static final Event<WorldRender> WORLD_RENDER_EVENT = EventFactory.create(WorldRender.class);
 
 	/**
 	 * Called before an entity is rendered.

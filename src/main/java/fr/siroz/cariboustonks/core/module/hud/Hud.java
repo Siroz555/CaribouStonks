@@ -2,7 +2,6 @@ package fr.siroz.cariboustonks.core.module.hud;
 
 import fr.siroz.cariboustonks.platform.mixin.accessors.PlayerTabOverlayAccessor;
 import java.util.function.Supplier;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.jspecify.annotations.NonNull;
@@ -137,7 +136,7 @@ public abstract class Hud {
 
 	public abstract void renderScreen(GuiGraphicsExtractor guiGraphics);
 
-	public abstract void renderHud(GuiGraphicsExtractor guiGraphics, DeltaTracker tickCounter);
+	public abstract void renderHud(GuiGraphicsExtractor guiGraphics);
 
 	/**
 	 * Absolute screen X derived from the saved {@link HudConfig}, for use in {@link #renderHud}.

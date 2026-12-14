@@ -73,7 +73,7 @@ class ReminderListWidget extends ObjectSelectionList<ReminderListWidget.Entry> {
 		}
 
 		@Override
-		public void extractContent(@NonNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+		public void extractContent(@NonNull GuiGraphicsExtractor guiGraphics, boolean hovered) {
 			if (ClientContext.getScreen() == null) {
 				return;
 			}
@@ -117,7 +117,7 @@ class ReminderListWidget extends ObjectSelectionList<ReminderListWidget.Entry> {
 		}
 
 		@Override
-		public void extractContent(@NonNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+		public void extractContent(@NonNull GuiGraphicsExtractor guiGraphics, boolean hovered) {
 			if (ClientContext.getScreen() == null) {
 				return;
 			}

@@ -30,7 +30,7 @@ final class ItemPreviewWidget extends AbstractWidget {
 	}
 
 	@Override
-	public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+	public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
 		int x = this.getX();
 		int y = this.getY();
 

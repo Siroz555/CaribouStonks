@@ -1,11 +1,11 @@
 package fr.siroz.cariboustonks.platform.mixin;
 
-import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.platform.InputConstants;
 import fr.siroz.cariboustonks.CaribouStonks;
 import fr.siroz.cariboustonks.config.ConfigManager;
 import fr.siroz.cariboustonks.features.misc.SignCalculatorFeature;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
 import net.minecraft.client.input.KeyEvent;
@@ -20,7 +20,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(AbstractSignEditScreen.class)
-public abstract class SignEditScreenMixin extends Screen {
+public abstract class AbstractSignEditScreenMixin extends Screen {
+
+	@Shadow
+	@Final
+	private HeaderAndFooterLayout layout;
 
 	@Shadow
 	@Final
@@ -30,15 +34,15 @@ public abstract class SignEditScreenMixin extends Screen {
 	public abstract void onClose();
 
 	@Unique
-	private SignCalculatorFeature signCalculator;
+	private static SignCalculatorFeature signCalculator;
 
 	@Unique
-	private SignCalculatorFeature signCalculator() {
+	private static SignCalculatorFeature signCalculator() {
 		if (signCalculator == null) signCalculator = CaribouStonks.features().getFeature(SignCalculatorFeature.class);
 		return signCalculator;
 	}
 
-	protected SignEditScreenMixin(Component title) {
+	protected AbstractSignEditScreenMixin(Component title) {
 		super(title);
 	}
 
@@ -49,10 +53,10 @@ public abstract class SignEditScreenMixin extends Screen {
 		}
 	}
 
-	@Inject(method = "extractRenderState", at = @At("HEAD"))
-	private void cariboustonks$onSignRender(CallbackInfo ci, @Local(name = "graphics", argsOnly = true) GuiGraphicsExtractor graphics) {
+	@Inject(method = "extractBackground", at = @At("TAIL"))
+	private void cariboustonks$onSignRender(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if (signCalculator().canProcess(messages)) {
-			signCalculator().renderCalculator(graphics, messages[0], graphics.guiWidth() / 2, 55);
+			signCalculator().renderCalculator(graphics, messages[0], graphics.guiWidth() / 2, this.layout.getHeaderHeight() + 4);
 		}
 	}
 

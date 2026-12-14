@@ -34,8 +34,8 @@ public class ChangelogScreen extends CaribousStonksScreen {
 	}
 
 	@Override
-	public void onRender(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
-		super.onRender(guiGraphics, mouseX, mouseY, delta);
+	public void onRender(GuiGraphicsExtractor guiGraphics) {
+		super.onRender(guiGraphics);
 		guiGraphics.centeredText(font,
 				Component.literal("✨ What's new since your last visit ✨").withStyle(ChatFormatting.BOLD, ChatFormatting.GOLD),
 				this.width / 2, 10, Colors.WHITE.asInt());

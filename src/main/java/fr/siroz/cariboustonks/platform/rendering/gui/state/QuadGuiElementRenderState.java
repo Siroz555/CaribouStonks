@@ -1,10 +1,10 @@
 package fr.siroz.cariboustonks.platform.rendering.gui.state;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import fr.siroz.cariboustonks.platform.rendering.gui.element.Quad;
 import fr.siroz.cariboustonks.util.math.MathUtil;
 import java.util.List;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
@@ -12,7 +12,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 public record QuadGuiElementRenderState(
-		@NonNull RenderPipeline pipeline,
+		@NonNull GuiPipeline pipeline,
 		@NonNull TextureSetup textureSetup,
 		@NonNull List<Quad> quads,
 		int color,
@@ -21,7 +21,7 @@ public record QuadGuiElementRenderState(
 ) implements GuiElementRenderState {
 
 	public QuadGuiElementRenderState(
-			@NonNull RenderPipeline pipeline,
+			@NonNull GuiPipeline pipeline,
 			@NonNull TextureSetup textureSetup,
 			@NonNull List<Quad> quads,
 			int color,

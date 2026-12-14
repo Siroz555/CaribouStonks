@@ -9,8 +9,8 @@ import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.RenderPipelines;
 import org.joml.Matrix3x2f;
 import org.joml.Vector2f;
 import org.jspecify.annotations.NonNull;
@@ -132,7 +132,7 @@ public final class GuiRenderer {
 		BATCH_QUADS.clear();
 
 		QuadGuiElementRenderState renderState = new QuadGuiElementRenderState(
-				RenderPipelines.GUI,
+				GuiPipeline.DEFAULT,
 				TextureSetup.noTexture(),
 				batchCopy,
 				color.getRGB(),

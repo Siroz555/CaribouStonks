@@ -140,7 +140,7 @@ public class ChatPromptFeature extends Feature {
 		// Collecte les options de prompt d'un message, sans doublon : une même option peut
 		// être répartie sur plusieurs segments (ex : "[", "YES", "]") qui portent le même event.
 		Set<ClickEvent> events = new LinkedHashSet<>();
-		message.visit((style, text) -> {
+		message.visitUnbounded((style, text) -> {
 			ClickEvent event = style.getClickEvent();
 			if (event != null && isPromptEvent(event, text)) {
 				events.add(event);

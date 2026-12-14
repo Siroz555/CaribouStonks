@@ -68,7 +68,7 @@ class MobTrackingListWidget extends ContainerObjectSelectionList<MobTrackingList
 		}
 
 		@Override
-		public void extractContent(@NonNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+		public void extractContent(@NonNull GuiGraphicsExtractor guiGraphics, boolean hovered) {
 			guiGraphics.centeredText(minecraft.font, category.getName(), this.getContentXMiddle(), this.getY() + 5, Colors.WHITE.asInt());
 		}
 	}
@@ -127,7 +127,7 @@ class MobTrackingListWidget extends ContainerObjectSelectionList<MobTrackingList
 		}
 
 		@Override
-		public void extractContent(@NonNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+		public void extractContent(@NonNull GuiGraphicsExtractor guiGraphics, boolean hovered) {
 			int x = this.getContentXMiddle() - 80;
 			int y = this.getY();
 
@@ -139,7 +139,7 @@ class MobTrackingListWidget extends ContainerObjectSelectionList<MobTrackingList
 			highlightableWidget.setPosition(x + 175, y);
 
 			for (AbstractWidget child : children) {
-				child.extractRenderState(guiGraphics, mouseX, mouseY, deltaTicks);
+				child.extractRenderState(guiGraphics);
 			}
 		}
 	}

@@ -30,9 +30,9 @@ public final class BeamFeatureRenderer extends AbstractFeatureRenderer<BeamFeatu
 					.translate((float) -submit.camera().pos.x, (float) -submit.camera().pos.y, (float) -submit.camera().pos.z);
 
 			for (BeamRenderState state : submit.states()) {
-				VertexConsumer builder = this.getVertexBuilder(
-						submit.throughBlocks() ? CaribouRenderPipelines.BEAM_THROUGH_BLOCKS : CaribouRenderPipelines.BEAM,
-						CaribouRenderPipelines.OIT_BEAM
+				VertexConsumer builder = this.getVertexBuilder(submit.throughBlocks()
+						? CaribouRenderPipelines.BEAM_THROUGH_BLOCKS
+						: CaribouRenderPipelines.BEAM
 				);
 
 				float[] colorComponents = state.color().asFloatComponents();

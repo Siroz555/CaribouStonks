@@ -80,8 +80,8 @@ public class KeyShortcutScreen extends CaribousStonksScreen {
 	}
 
 	@Override
-	public void onRender(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-		super.onRender(context, mouseX, mouseY, delta);
+	public void onRender(GuiGraphicsExtractor context) {
+		super.onRender(context);
 		context.centeredText(this.font, this.title, this.width / 2, 16, Colors.WHITE.asInt());
 	}
 
@@ -110,8 +110,8 @@ public class KeyShortcutScreen extends CaribousStonksScreen {
 	}
 
 	@Override
-	public void extractBackground(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-		super.extractBackground(context, mouseX, mouseY, delta);
+	public void extractBackground(@NonNull GuiGraphicsExtractor context) {
+		super.extractBackground(context);
 		if (currentEntry != null) {
 			context.fill(0, 0, width, height, 0x88000000);
 		}

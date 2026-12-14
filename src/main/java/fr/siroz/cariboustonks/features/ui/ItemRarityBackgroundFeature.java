@@ -11,7 +11,7 @@ import it.unimi.dsi.fastutil.objects.Reference2ReferenceMap;
 import it.unimi.dsi.fastutil.objects.Reference2ReferenceOpenHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.resources.Identifier;
@@ -39,7 +39,7 @@ public class ItemRarityBackgroundFeature extends Feature {
 
 					Rarity rarity = this.getRarity(stack);
 					if (rarity != Rarity.UNKNOWN) {
-						graphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+						graphics.blitSprite(GuiPipeline.TEXTURED,
 								sprite.get(),
 								x, y, 16, 16,
 								colors[rarity.ordinal()]

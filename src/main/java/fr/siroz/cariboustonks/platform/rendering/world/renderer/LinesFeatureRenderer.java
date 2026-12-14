@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import fr.siroz.cariboustonks.platform.rendering.CaribouRenderPipelines;
 import fr.siroz.cariboustonks.platform.rendering.world.state.LinesRenderState;
 import java.util.List;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.feature.FeatureFrameContext;
 import net.minecraft.client.renderer.feature.FeatureRendererType;
 import net.minecraft.client.renderer.feature.submit.TranslucentSubmit;
@@ -25,9 +24,9 @@ public final class LinesFeatureRenderer extends AbstractFeatureRenderer<LinesFea
 
 			for (LinesRenderState state : submit.states()) {
 
-				VertexConsumer builder = this.getVertexBuilder(
-						submit.throughBlocks() ? CaribouRenderPipelines.LINES_THROUGH_BLOCKS : RenderPipelines.LINES,
-						RenderPipelines.OIT_LINES_TRANSLUCENT
+				VertexConsumer builder = this.getVertexBuilder(submit.throughBlocks()
+						? CaribouRenderPipelines.LINES_THROUGH_BLOCKS
+						: CaribouRenderPipelines.LINES
 				);
 
 				Vec3[] points = state.points();

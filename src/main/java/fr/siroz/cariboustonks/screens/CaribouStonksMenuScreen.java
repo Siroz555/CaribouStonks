@@ -12,13 +12,13 @@ import java.net.URI;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.layouts.GridLayout;
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -142,11 +142,11 @@ public class CaribouStonksMenuScreen extends CaribousStonksScreen {
 	}
 
 	@Override
-	public void onRender(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+	public void onRender(GuiGraphicsExtractor guiGraphics) {
 		if (minecraft.level == null) {
-			extractPanorama(guiGraphics, delta);
+			extractPanorama(guiGraphics);
 		}
-		super.onRender(guiGraphics, mouseX, mouseY, delta);
+		super.onRender(guiGraphics);
 	}
 
 	private static class IconTextWidget extends StringWidget {
@@ -158,7 +158,7 @@ public class CaribouStonksMenuScreen extends CaribousStonksScreen {
 		}
 
 		@Override
-		public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+		public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
 			Component text = this.getMessage();
 			Font textRenderer = this.getFont();
 
@@ -173,7 +173,7 @@ public class CaribouStonksMenuScreen extends CaribousStonksScreen {
 			int iconY = y - 13;
 
 			guiGraphics.text(textRenderer, orderedText, x, y, Colors.WHITE.asInt());
-			guiGraphics.blit(RenderPipelines.GUI_TEXTURED, icon, iconX, iconY, 0, 0, 32, 32, 32, 32);
+			guiGraphics.blit(GuiPipeline.TEXTURED, icon, iconX, iconY, 0, 0, 32, 32, 32, 32);
 		}
 
 		private FormattedCharSequence trim(Component text, int width) {

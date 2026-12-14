@@ -104,7 +104,7 @@ public class QuickNavigationScreen extends CaribousStonksScreen {
 		editor.setPosition(editorX, CONTENT_TOP);
 		editor.visitWidgets(this::addRenderableWidget);
 
-		suggestions = this.addRenderableOnly(new ItemSuggestionsWidget(this.font, this::applySuggestion));
+		suggestions = this.addRenderableWidget(new ItemSuggestionsWidget(this.font, this::applySuggestion));
 		suggestions.setPosition(valueBox.getX(), valueBox.getY() + valueBox.getHeight() + 1);
 		suggestions.setWidth(editorWidth);
 
@@ -209,15 +209,15 @@ public class QuickNavigationScreen extends CaribousStonksScreen {
 	}
 
 	@Override
-	public void onRender(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
-		suggestions.visible = valueBox.isFocused() && suggestions.hasSuggestions();
-		super.onRender(guiGraphics, mouseX, mouseY, delta);
+	public void onRender(GuiGraphicsExtractor guiGraphics) {
+		suggestions.setVisible(valueBox.isFocused() && suggestions.hasSuggestions());
+		super.onRender(guiGraphics);
 		guiGraphics.centeredText(this.font, this.title, this.width / 2, 16, Colors.WHITE.asInt());
 	}
 
 	@Override
-	public void extractBackground(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		super.extractBackground(graphics, mouseX, mouseY, delta);
+	public void extractBackground(@NonNull GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
 		int x = mapX;
 		int y = PANEL_Y;
 		int w = MAP_WIDTH;

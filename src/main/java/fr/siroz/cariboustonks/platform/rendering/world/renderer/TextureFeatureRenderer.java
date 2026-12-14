@@ -23,9 +23,8 @@ public final class TextureFeatureRenderer extends AbstractFeatureRenderer<Textur
 			for (TextureRenderState state : submit.states()) {
 				VertexConsumer builder = this.getVertexBuilder(
 						submit.throughBlocks() ? CaribouRenderPipelines.TEXTURE_THROUGH_BLOCKS : CaribouRenderPipelines.TEXTURE,
-						CaribouRenderPipelines.OIT_TEXTURE,
 						TextureSetup.singleTexture(
-								context.textureManager().getTexture(state.texture()).getTextureView(),
+								context.textureManager().getTexture(state.texture()).textureView(),
 								RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST)
 						)
 				);

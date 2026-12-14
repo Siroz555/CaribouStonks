@@ -22,7 +22,7 @@ class InformationWidget extends AbstractStonksWidget {
 	}
 
 	@Override
-	public void render(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, int x, int y) {
+	public void render(GuiGraphicsExtractor guiGraphics, int x, int y) {
 		if (bazaarItem != null) {
 			renderBazaar(bazaarItem, guiGraphics, x, y);
 		} else if (auctionStats != null) {

@@ -11,7 +11,6 @@ import fr.siroz.cariboustonks.core.module.hud.element.HudTextLine;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.NonNull;
@@ -80,7 +79,7 @@ public final class MultiElementHud extends Hud {
 	}
 
 	@Override
-	public void renderHud(GuiGraphicsExtractor guiGraphics, DeltaTracker tickCounter) {
+	public void renderHud(GuiGraphicsExtractor guiGraphics) {
 		if (!shouldRender()) return;
 
 		hudBuilder.clear();

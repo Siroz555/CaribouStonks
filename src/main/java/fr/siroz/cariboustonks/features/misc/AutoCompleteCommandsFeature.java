@@ -1,8 +1,6 @@
 package fr.siroz.cariboustonks.features.misc;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import fr.siroz.cariboustonks.CaribouStonks;
 import fr.siroz.cariboustonks.core.feature.Feature;
@@ -16,7 +14,9 @@ import java.util.Set;
 import java.util.stream.Stream;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import org.jspecify.annotations.Nullable;
 
 public class AutoCompleteCommandsFeature extends Feature {
@@ -77,8 +77,8 @@ public class AutoCompleteCommandsFeature extends Feature {
 		return ClientCommands.literal("warp")
 				.requires(_ -> this.isEnabled())
 				.executes(NO_OP)
-				.then(ClientCommands.argument("destination", StringArgumentType.greedyString())
-						.suggests((_, builder) -> SharedSuggestionProvider.suggest(SkyBlockRegistry.getWarps(), builder))
+				.then(ClientCommands.argument("destination", StringArgument.greedyString())
+						.suggests((_, builder) -> SuggestionContext.suggest(SkyBlockRegistry.getWarps(), builder))
 						.executes(NO_OP))
 				.build();
 	}
@@ -90,9 +90,9 @@ public class AutoCompleteCommandsFeature extends Feature {
 		return ClientCommands.literal("gfs")
 				.requires(_ -> this.isEnabled())
 				.executes(NO_OP)
-				.then(ClientCommands.argument("item", StringArgumentType.greedyString())
-						.suggests((_, builder) -> SharedSuggestionProvider.suggest(itemNames, builder))
-						.then(ClientCommands.argument("amount", IntegerArgumentType.integer(0)))
+				.then(ClientCommands.argument("item", StringArgument.greedyString())
+						.suggests((_, builder) -> SuggestionContext.suggest(itemNames, builder))
+						.then(ClientCommands.argument("amount", IntegerArgument.integer(0)))
 						.executes(NO_OP)
 				)
 				.build();
@@ -105,8 +105,8 @@ public class AutoCompleteCommandsFeature extends Feature {
 		return ClientCommands.literal("bz")
 				.requires(_ -> this.isEnabled())
 				.executes(NO_OP)
-				.then(ClientCommands.argument("item", StringArgumentType.greedyString())
-						.suggests((_, builder) -> SharedSuggestionProvider.suggest(itemNames, builder))
+				.then(ClientCommands.argument("item", StringArgument.greedyString())
+						.suggests((_, builder) -> SuggestionContext.suggest(itemNames, builder))
 						.executes(NO_OP))
 				.build();
 	}
@@ -118,8 +118,8 @@ public class AutoCompleteCommandsFeature extends Feature {
 		return ClientCommands.literal("call")
 				.requires(_ -> this.isEnabled())
 				.executes(NO_OP)
-				.then(ClientCommands.argument("contact", StringArgumentType.greedyString())
-						.suggests((_, builder) -> SharedSuggestionProvider.suggest(
+				.then(ClientCommands.argument("contact", StringArgument.greedyString())
+						.suggests((_, builder) -> SuggestionContext.suggest(
 								SkyBlockRegistry.getAbiphoneContacts().stream()
 										.flatMap(contact -> Stream.concat(
 												Stream.of(contact.name().toLowerCase(Locale.ENGLISH)),

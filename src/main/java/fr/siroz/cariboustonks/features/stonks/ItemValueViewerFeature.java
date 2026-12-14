@@ -91,7 +91,7 @@ public class ItemValueViewerFeature extends Feature {
 	}
 
 	@EventHandler(event = "ScreenEvents.afterRender")
-	private void render(Screen screen, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float tickDelta) {
+	private void render(Screen screen, GuiGraphicsExtractor guiGraphics) {
 		if (currentItem == null || lines.isEmpty()) return;
 
 		guiGraphics.pose().pushMatrix();

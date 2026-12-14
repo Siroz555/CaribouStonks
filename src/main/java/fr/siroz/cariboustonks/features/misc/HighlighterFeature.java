@@ -2,7 +2,6 @@ package fr.siroz.cariboustonks.features.misc;
 
 import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.arguments.ArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.Suggestions;
@@ -27,7 +26,8 @@ import java.util.concurrent.TimeUnit;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.ChatFormatting;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -65,7 +65,7 @@ public class HighlighterFeature extends Feature {
 								.then(ClientCommands.argument("entity", EntityIdArgumentType.entityType())
 										.executes(this::commandMinecraftEntity)))
 						.then(ClientCommands.literal("addName")
-								.then(ClientCommands.argument("name", StringArgumentType.greedyString())
+								.then(ClientCommands.argument("name", StringArgument.greedyString())
 										.executes(this::commandCustomName)))
 				))
 				.build());
@@ -185,8 +185,8 @@ public class HighlighterFeature extends Feature {
 	}
 
 	private int commandCustomName(CommandContext<FabricClientCommandSource> ctx) {
-		String custom = StringArgumentType.getString(ctx, "name");
-		if (custom != null && !custom.isBlank() && custom.length() >= 3) {
+		String custom = StringArgument.getString(ctx, "name");
+		if (!custom.isBlank() && custom.length() >= 3) {
 			String entityName = custom.toLowerCase(Locale.ENGLISH);
 			if (entityNames.contains(entityName)) {
 				entityNames.remove(entityName);
@@ -230,8 +230,8 @@ public class HighlighterFeature extends Feature {
 
 		@Override
 		public <S> CompletableFuture<Suggestions> listSuggestions(@NonNull CommandContext<S> context, SuggestionsBuilder builder) {
-			return context.getSource() instanceof SharedSuggestionProvider
-					? SharedSuggestionProvider.suggest(ENTITY_ID_LIST.stream().map(String::toLowerCase), builder)
+			return context.getSource() instanceof SuggestionContext
+					? SuggestionContext.suggest(ENTITY_ID_LIST.stream().map(String::toLowerCase), builder)
 					: Suggestions.empty();
 		}
 

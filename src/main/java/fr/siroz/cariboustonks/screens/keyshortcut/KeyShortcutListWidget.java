@@ -123,7 +123,7 @@ class KeyShortcutListWidget extends ContainerObjectSelectionList<KeyShortcutList
 		}
 
 		@Override
-		public void extractContent(@NonNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+		public void extractContent(@NonNull GuiGraphicsExtractor guiGraphics, boolean hovered) {
 			// Vu que le Widget n'est pas un AlwaysSelectedEntryListWidget, le rendu ne se fait pas.
 			// Et si c'était le cas, la facon de gérer les ElementListWidget-Entry change.
 			// La facon de gérer les screen me rend fou -_-
@@ -149,7 +149,7 @@ class KeyShortcutListWidget extends ContainerObjectSelectionList<KeyShortcutList
 				int mouseButton = -2000 - keyCode;
 				label = InputConstants.Type.MOUSE.getOrCreate(mouseButton).getDisplayName().getString();
 			} else {
-				label = InputConstants.getKey(new KeyEvent(keyCode, 0, 0)).getDisplayName().getString();
+				label = InputConstants.getKey(new KeyEvent(keyCode, 0, 0, false)).getDisplayName().getString();
 			}
 
 			boolean duplicate = keyCode != -1 && parent.shortcuts.values().stream()
@@ -160,7 +160,7 @@ class KeyShortcutListWidget extends ContainerObjectSelectionList<KeyShortcutList
 			keyBindWidget.setMessage(message);
 
 			for (AbstractWidget child : children) {
-				child.extractRenderState(guiGraphics, mouseX, mouseY, deltaTicks);
+				child.extractRenderState(guiGraphics);
 			}
 		}
 

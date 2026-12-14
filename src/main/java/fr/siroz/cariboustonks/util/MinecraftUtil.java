@@ -156,7 +156,7 @@ public final class MinecraftUtil {
 			@NonNull ItemStack item,
 			@Nullable ParticleOptions particle,
 			int particleAge,
-			@Nullable SoundEvent sound,
+			@Nullable Holder<SoundEvent> sound,
 			float soundVolume,
 			float soundPitch
 	) {
@@ -179,7 +179,7 @@ public final class MinecraftUtil {
 			@NonNull ItemStack item,
 			@Nullable ParticleOptions particle,
 			int particleAge,
-			@Nullable SoundEvent sound,
+			@Nullable Holder<SoundEvent> sound,
 			float soundVolume,
 			float soundPitch
 	) {

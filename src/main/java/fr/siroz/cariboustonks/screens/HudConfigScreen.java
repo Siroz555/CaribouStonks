@@ -36,8 +36,8 @@ public final class HudConfigScreen extends CaribousStonksScreen {
 	}
 
 	@Override
-	public void onRender(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
-		super.onRender(guiGraphics, mouseX, mouseY, delta);
+	public void onRender(GuiGraphicsExtractor guiGraphics) {
+		super.onRender(guiGraphics);
 		renderInstructions(guiGraphics);
 		renderElements(guiGraphics);
 	}

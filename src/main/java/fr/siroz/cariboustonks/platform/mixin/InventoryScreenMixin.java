@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(InventoryScreen.class)
 public abstract class InventoryScreenMixin {
 
-	@WrapWithCondition(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/EffectsInInventory;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V"))
-	private boolean cariboustonks$stopRenderingStatusEffects(EffectsInInventory statusEffectsDisplay, GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	@WrapWithCondition(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/EffectsInInventory;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"))
+	private boolean cariboustonks$stopRenderingStatusEffects(EffectsInInventory instance, GuiGraphicsExtractor graphics) {
 		return !(ConfigManager.getConfig().vanilla.overlay.hideStatusEffectsOverlay);
 	}
 

@@ -1,19 +1,19 @@
 package fr.siroz.cariboustonks.platform.rendering.world.renderer;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.RenderPass;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Function;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.StagedVertexBuffer;
 import net.minecraft.client.renderer.feature.FeatureFrameContext;
 import net.minecraft.client.renderer.feature.FeatureRenderer;
 import net.minecraft.client.renderer.feature.submit.SubmitNode;
-import net.minecraft.client.renderer.oit.OitPipelineSet;
 import net.minecraft.client.renderer.oit.OitStage;
 import org.joml.Matrix4fStack;
 import org.jspecify.annotations.NonNull;
@@ -29,13 +29,13 @@ public abstract class AbstractFeatureRenderer<Submit extends SubmitNode> impleme
 	protected abstract void buildGroup(FeatureFrameContext context, List<Submit> submits);
 
 	@NonNull
-	protected final VertexConsumer getVertexBuilder(RenderPipeline pipeline, OitPipelineSet oitPipelineSet) {
-		return currentGroup().getVertexBuilder(pipeline, oitPipelineSet, TextureSetup.noTexture());
+	protected final VertexConsumer getVertexBuilder(Function<@Nullable OitStage, RenderPipeline> pipeline) {
+		return currentGroup().getVertexBuilder(pipeline, TextureSetup.noTexture());
 	}
 
 	@NonNull
-	protected final VertexConsumer getVertexBuilder(RenderPipeline pipeline, OitPipelineSet oitPipelineSet, TextureSetup textureSetup) {
-		return currentGroup().getVertexBuilder(pipeline, oitPipelineSet, textureSetup);
+	protected final VertexConsumer getVertexBuilder(Function<@Nullable OitStage, RenderPipeline> pipeline, TextureSetup textureSetup) {
+		return currentGroup().getVertexBuilder(pipeline, textureSetup);
 	}
 
 	@Override
@@ -68,7 +68,8 @@ public abstract class AbstractFeatureRenderer<Submit extends SubmitNode> impleme
 			StagedVertexBuffer.ExecuteInfo info = context.stagedVertexBuffer().getExecuteInfo(group.draws.get(i));
 
 			if (info != null) {
-				RenderPipeline pipeline = (stage == null) ? draw.pipeline() : draw.oitPipelineSet().getPipeline(stage);
+				// stage == null : pipeline normal, sinon pipeline de l'étape OIT en cours
+				RenderPipeline pipeline = draw.pipeline().apply(stage);
 				executeDraw(renderPass, pipeline, draw, info);
 			}
 		}
@@ -86,7 +87,7 @@ public abstract class AbstractFeatureRenderer<Submit extends SubmitNode> impleme
 	}
 
 	private static void executeDraw(RenderPass renderPass, RenderPipeline pipeline, PreparedDraw draw, StagedVertexBuffer.ExecuteInfo info) {
-		renderPass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
+		renderPass.setPipeline(RenderSystem.getCompiledPipeline(pipeline, renderPass.activeSubpass()));
 
 		if (draw.textureSetup().texure0() != null) {
 			// Sampler0 is used for normal texture inputs in shaders
@@ -124,9 +125,9 @@ public abstract class AbstractFeatureRenderer<Submit extends SubmitNode> impleme
 		private final boolean canReorder;
 		private final List<StagedVertexBuffer.Draw> draws = new ArrayList<>();
 		private final List<PreparedDraw> preparedDraws = new ArrayList<>();
-		private @Nullable RenderPipeline lastPipeline;
-		private @Nullable OitPipelineSet lastOitPipelineSet;
+		private @Nullable Function<@Nullable OitStage, RenderPipeline> lastPipeline;
 		private @Nullable TextureSetup lastTextureSetup;
+		private boolean lastConsolidable;
 		private StagedVertexBuffer.@Nullable Draw lastDraw;
 
 		private Group(StagedVertexBuffer stagedBuffer, boolean canReorder) {
@@ -134,19 +135,20 @@ public abstract class AbstractFeatureRenderer<Submit extends SubmitNode> impleme
 			this.canReorder = canReorder;
 		}
 
-		public @NonNull VertexConsumer getVertexBuilder(RenderPipeline pipeline, OitPipelineSet oitPipelineSet, TextureSetup textureSetup) {
-			if (lastDraw == null || pipeline != lastPipeline || oitPipelineSet != lastOitPipelineSet || textureSetup != lastTextureSetup || !canConsolidateConsecutiveGeometry(pipeline)) {
-				lastDraw = getOrAddDraw(pipeline, oitPipelineSet, textureSetup);
-				lastPipeline = pipeline;
-				lastOitPipelineSet = oitPipelineSet;
+		public @NonNull VertexConsumer getVertexBuilder(Function<@Nullable OitStage, RenderPipeline> pipelineProvider, TextureSetup textureSetup) {
+			if (lastDraw == null || pipelineProvider != lastPipeline || textureSetup != lastTextureSetup || !lastConsolidable) {
+				RenderPipeline pipeline = pipelineProvider.apply(null);
+				lastDraw = getOrAddDraw(pipeline, pipelineProvider, textureSetup);
+				lastPipeline = pipelineProvider;
 				lastTextureSetup = textureSetup;
+				lastConsolidable = canConsolidateConsecutiveGeometry(pipeline);
 			}
 
-			return stagedBuffer.getVertexBuilder(lastDraw);
+			return stagedBuffer.getVertexBuilder(Objects.requireNonNull(lastDraw)); // lastDraw might be null ????????
 		}
 
-		private StagedVertexBuffer.Draw getOrAddDraw(RenderPipeline pipeline, OitPipelineSet oitPipeline, TextureSetup textureSetup) {
-			PreparedDraw preparedPrimitiveDraw = new PreparedDraw(pipeline, oitPipeline, textureSetup);
+		private StagedVertexBuffer.Draw getOrAddDraw(RenderPipeline pipeline, Function<@Nullable OitStage, RenderPipeline> pipelineProvider, TextureSetup textureSetup) {
+			PreparedDraw preparedPrimitiveDraw = new PreparedDraw(pipelineProvider, textureSetup);
 
 			int existingIndex = canReorder && canConsolidateConsecutiveGeometry(pipeline)
 					? preparedDraws.indexOf(preparedPrimitiveDraw)
@@ -171,6 +173,6 @@ public abstract class AbstractFeatureRenderer<Submit extends SubmitNode> impleme
 		}
 	}
 
-	private record PreparedDraw(RenderPipeline pipeline, OitPipelineSet oitPipelineSet, TextureSetup textureSetup) {
+	private record PreparedDraw(Function<@Nullable OitStage, RenderPipeline> pipeline, TextureSetup textureSetup) {
 	}
 }

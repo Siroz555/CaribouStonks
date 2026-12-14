@@ -2,7 +2,6 @@ package fr.siroz.cariboustonks.core.module.hud;
 
 import fr.siroz.cariboustonks.core.module.color.Colors;
 import java.util.function.Supplier;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.NonNull;
@@ -45,7 +44,7 @@ public final class TextHud extends Hud {
 	}
 
 	@Override
-	public void renderHud(GuiGraphicsExtractor guiGraphics, DeltaTracker tickCounter) {
+	public void renderHud(GuiGraphicsExtractor guiGraphics) {
 		Component text = textSupplier.get();
 		if (shouldRender() && !text.getString().isEmpty()) {
 			render(text, guiGraphics, configX(), configY(), hudConfig.scale());

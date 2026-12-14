@@ -1,7 +1,7 @@
 package fr.siroz.cariboustonks.platform.rendering.gui.state;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
@@ -10,7 +10,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 public record GradientRectGuiElementRenderState(
-		@NonNull RenderPipeline pipeline,
+		@NonNull GuiPipeline pipeline,
 		@NonNull TextureSetup textureSetup,
 		@NonNull Matrix3x2f matrix,
 		int depth,
@@ -25,7 +25,7 @@ public record GradientRectGuiElementRenderState(
 ) implements GuiElementRenderState {
 
 	public GradientRectGuiElementRenderState(
-			@NonNull RenderPipeline pipeline,
+			@NonNull GuiPipeline pipeline,
 			@NonNull TextureSetup textureSetup,
 			@NonNull Matrix3x2f pose,
 			int depth,

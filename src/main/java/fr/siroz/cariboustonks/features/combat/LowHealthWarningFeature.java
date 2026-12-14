@@ -40,7 +40,7 @@ public class LowHealthWarningFeature extends Feature {
 		HudElementRegistry.attachElementAfter(
 				VanillaHudElements.MISC_OVERLAYS,
 				CaribouStonks.identifier("low_health_overlay"),
-				(guiGraphics, _) -> this.renderOverlay(guiGraphics)
+				this::renderOverlay
 		);
 	}
 

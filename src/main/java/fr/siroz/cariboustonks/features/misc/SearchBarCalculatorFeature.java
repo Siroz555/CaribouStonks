@@ -37,7 +37,7 @@ public class SearchBarCalculatorFeature extends Feature {
 	@EventHandler(event = "ScreenEvents.BEFORE_INIT")
 	private void onScreenBeforeInit(Minecraft client, Screen screen, int scaledWidth, int scaledHeight) {
 		if (isEnabled() && screen instanceof AbstractContainerScreen<?> handledScreen) {
-			ScreenEvents.afterExtract(screen).register((_, context, _, _, _) -> {
+			ScreenEvents.afterExtract(screen).register((_, context) -> {
 
 				ModIntegration integration = resolveActiveIntegration();
 				if (integration == null) return;

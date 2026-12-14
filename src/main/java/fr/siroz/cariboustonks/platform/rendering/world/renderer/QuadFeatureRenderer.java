@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import fr.siroz.cariboustonks.platform.rendering.CaribouRenderPipelines;
 import fr.siroz.cariboustonks.platform.rendering.world.state.QuadRenderState;
 import java.util.List;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.feature.FeatureFrameContext;
 import net.minecraft.client.renderer.feature.FeatureRendererType;
 import net.minecraft.client.renderer.feature.submit.TranslucentSubmit;
@@ -23,9 +22,9 @@ public final class QuadFeatureRenderer extends AbstractFeatureRenderer<QuadFeatu
 					.translate((float) -submit.camera().pos.x, (float) -submit.camera().pos.y, (float) -submit.camera().pos.z);
 
 			for (QuadRenderState state : submit.states()) {
-				VertexConsumer builder = this.getVertexBuilder(
-						submit.throughBlocks() ? CaribouRenderPipelines.QUADS_THROUGH_BLOCKS : RenderPipelines.DEBUG_QUADS,
-						RenderPipelines.OIT_DEBUG_QUADS
+				VertexConsumer builder = this.getVertexBuilder(submit.throughBlocks()
+						? CaribouRenderPipelines.QUADS_THROUGH_BLOCKS
+						: CaribouRenderPipelines.QUADS
 				);
 
 				Vec3[] points = state.points();

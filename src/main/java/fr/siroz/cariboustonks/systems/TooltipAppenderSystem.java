@@ -49,7 +49,8 @@ public final class TooltipAppenderSystem implements System {
 	@EventHandler(event = "ItemTooltipCallback.EVENT")
 	private void onTooltipCallback(ItemStack stack, List<Component> lines) {
 		if (ClientContext.getScreen() instanceof AbstractContainerScreen<?> containerScreen) {
-			appendToTooltip(((AbstractContainerScreenAccessor) containerScreen).getFocusedSlot(), stack, lines);
+			var slotWidget = ((AbstractContainerScreenAccessor) containerScreen).getSlotWidget();
+			if (slotWidget != null) appendToTooltip(slotWidget.slot(), stack, lines);
 		} else {
 			appendToTooltip(null, stack, lines);
 		}

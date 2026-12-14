@@ -12,12 +12,12 @@ import fr.siroz.cariboustonks.platform.mixin.accessors.AbstractContainerScreenAc
 import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import org.joml.Vector2ic;
 import org.jspecify.annotations.Nullable;
@@ -49,7 +49,7 @@ public abstract class GuiGraphicsExtractorMixin {
 	@Expression("? = ?.x()")
 	@Group(name = "storeLocals", min = 1, max = 1)
 	@Inject(method = "tooltip", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER), locals = LocalCapture.CAPTURE_FAILSOFT)
-	private void cariboustonks$onDrawTooltipEventAndStoreLocals(Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, @Nullable Identifier style, boolean extraSpaceAfterFirstLine, CallbackInfo ci, int textWidth, int tempHeight, int w, int h, Vector2ic positionedTooltip, int x) {
+	private void cariboustonks$onDrawTooltipEventAndStoreLocals(Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, @Nullable Identifier style, int linesBeforeExtraSpace, CallbackInfo ci, boolean hasExtraSpace, int lastLineBeforeExtraSpace, int textWidth, int tempHeight, int w, int h, Vector2ic positionedTooltip, int x) {
 		GuiEvents.TOOLTIP_TRACKER_EVENT.invoker().onTooltipTracker(lines);
 		storedTooltipWidth = w;
 		storedTooltipHeight = h;
@@ -57,14 +57,14 @@ public abstract class GuiGraphicsExtractorMixin {
 	}
 
 	@Inject(method = "tooltip", at = @At(value = "TAIL"))
-	private void cariboustonks$onDrawTooltipInternalEvent(Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, @Nullable Identifier style, boolean extraSpaceAfterFirstLine, CallbackInfo ci) {
+	private void cariboustonks$onDrawTooltipInternalEvent(Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, @Nullable Identifier style, int linesBeforeExtraSpace, CallbackInfo ci) {
 		ItemStack stack = ItemStack.EMPTY;
 
 		Screen currentScreen = ClientContext.getScreen();
 		if (currentScreen instanceof AbstractContainerScreen<?> handledScreen) {
-			Slot hovered = ((AbstractContainerScreenAccessor) handledScreen).getFocusedSlot();
+			SlotWidget hovered = ((AbstractContainerScreenAccessor) handledScreen).getSlotWidget();
 			if (hovered != null) {
-				stack = hovered.getItem();
+				stack = hovered.slot().getItem();
 			}
 		}
 
@@ -83,7 +83,7 @@ public abstract class GuiGraphicsExtractorMixin {
 	}
 
 	@Inject(method = "tooltip", at = @At(value = "INVOKE", target = "Lorg/joml/Matrix3x2fStack;pushMatrix()Lorg/joml/Matrix3x2fStack;"))
-	private void cariboustonks$scrollableTooltipXYAxis(Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, @Nullable Identifier style, boolean extraSpaceAfterFirstLine, CallbackInfo ci,  @Local(name = "x") LocalIntRef refX, @Local(name = "y") LocalIntRef refY) {
+	private void cariboustonks$scrollableTooltipXYAxis(Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, @Nullable Identifier style, int linesBeforeExtraSpace, CallbackInfo ci, @Local(name = "x") LocalIntRef refX, @Local(name = "y") LocalIntRef refY) {
 		refX.set(refX.get() + getXOffset());
 		refY.set(refY.get() + getYOffset());
 

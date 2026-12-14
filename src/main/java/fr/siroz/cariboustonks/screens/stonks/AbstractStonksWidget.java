@@ -21,5 +21,5 @@ abstract class AbstractStonksWidget {
 		this.height = height;
 	}
 
-	public abstract void render(GuiGraphicsExtractor context, int mouseX, int mouseY, int x, int y);
+	public abstract void render(GuiGraphicsExtractor context, int x, int y);
 }

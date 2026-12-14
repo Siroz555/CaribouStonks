@@ -1,6 +1,6 @@
 package fr.siroz.cariboustonks.core.mod.integration;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import fr.siroz.cariboustonks.CaribouStonks;
 import fr.siroz.cariboustonks.platform.rendering.CaribouRenderPipelines;
 import java.lang.invoke.MethodHandle;
@@ -34,16 +34,15 @@ public final class IrisIntegration {
 	 */
 	public static void assignPipelines() {
 		if (IRIS_ENABLED) {
-			assignPipeline(CaribouRenderPipelines.BEAM, "BASIC");
-			assignPipeline(CaribouRenderPipelines.BEAM_THROUGH_BLOCKS, "BASIC");
-			assignPipeline(CaribouRenderPipelines.FILLED_THROUGH_BLOCKS, "BASIC");
-			assignPipeline(CaribouRenderPipelines.LINE_STRIP, "LINES");
-			assignPipeline(CaribouRenderPipelines.LINES_THROUGH_BLOCKS, "LINES");
-			assignPipeline(CaribouRenderPipelines.CIRCLE, "BASIC");
-			assignPipeline(CaribouRenderPipelines.CIRCLE_THROUGH_BLOCKS, "BASIC");
-			assignPipeline(CaribouRenderPipelines.QUADS_THROUGH_BLOCKS, "BASIC");
-			assignPipeline(CaribouRenderPipelines.TEXTURE, "TEXTURED");
-			assignPipeline(CaribouRenderPipelines.TEXTURE_THROUGH_BLOCKS, "TEXTURED");
+			assignPipeline(CaribouRenderPipelines.BEAM.apply(null), "BASIC");
+			assignPipeline(CaribouRenderPipelines.BEAM_THROUGH_BLOCKS.apply(null), "BASIC");
+			assignPipeline(CaribouRenderPipelines.LINE_STRIP.apply(null), "LINES");
+			assignPipeline(CaribouRenderPipelines.LINES_THROUGH_BLOCKS.apply(null), "LINES");
+			assignPipeline(CaribouRenderPipelines.CIRCLE.apply(null), "BASIC");
+			assignPipeline(CaribouRenderPipelines.CIRCLE_THROUGH_BLOCKS.apply(null), "BASIC");
+			assignPipeline(CaribouRenderPipelines.QUADS_THROUGH_BLOCKS.apply(null), "BASIC");
+			assignPipeline(CaribouRenderPipelines.TEXTURE.apply(null), "TEXTURED");
+			assignPipeline(CaribouRenderPipelines.TEXTURE_THROUGH_BLOCKS.apply(null), "TEXTURED");
 		}
 	}
 

@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.mojang.brigadier.tree.CommandNode;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import fr.siroz.cariboustonks.features.misc.AutoCompleteCommandsFeature;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class ClientboundCommandsPacketMixin {
 
 	@ModifyExpressionValue(method = "resolve", at = @At(value = "INVOKE", target = "Lnet/minecraft/network/protocol/game/ClientboundCommandsPacket$NodeResolver;resolve(I)Lcom/mojang/brigadier/tree/CommandNode;", ordinal = 1))
-	public CommandNode<? extends SharedSuggestionProvider> cariboustonks$AutoCommandSuggestions(CommandNode<SharedSuggestionProvider> original) {
+	public CommandNode<? extends SuggestionContext> cariboustonks$AutoCommandSuggestions(CommandNode<SuggestionContext> original) {
 		if (original instanceof LiteralCommandNode<?> literalCommandNode) {
 			return switch (literalCommandNode.getLiteral()) {
 				case String s when s.equals("warp") && AutoCompleteCommandsFeature.warp != null -> AutoCompleteCommandsFeature.warp;

@@ -72,7 +72,7 @@ class ChangelogListWidget extends ContainerObjectSelectionList<ChangelogListWidg
 		}
 
 		@Override
-		public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+		public void extractContent(GuiGraphicsExtractor guiGraphics, boolean hovered) {
 			int drawX = this.getX() + CONTENT_PADDING;
 			// Centre verticalement la ligne dans entryHeight si besoin
 			int textHeight = minecraft.font.lineHeight;

@@ -16,6 +16,7 @@ import java.util.concurrent.CompletableFuture;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.components.Tooltip;
@@ -23,8 +24,6 @@ import net.minecraft.client.gui.layouts.FrameLayout;
 import net.minecraft.client.gui.layouts.GridLayout;
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
 import net.minecraft.client.gui.screens.LoadingDotsText;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -40,6 +39,10 @@ public class StonksScreen extends CaribousStonksScreen {
 
 	private static final Identifier MENU_LIST_BACKGROUND_TEXTURE
 			= Identifier.withDefaultNamespace("textures/gui/inworld_menu_list_background.png");
+	private static final Identifier INWORLD_HEADER_SEPARATOR
+			= Identifier.withDefaultNamespace("textures/gui/inworld_header_separator.png");
+	private static final Identifier INWORLD_FOOTER_SEPARATOR
+			= Identifier.withDefaultNamespace("textures/gui/inworld_footer_separator.png");
 
 	private final ItemStack icon;
 	private final Component itemName;
@@ -134,9 +137,9 @@ public class StonksScreen extends CaribousStonksScreen {
 	}
 
 	@Override
-	public void onRender(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+	public void onRender(GuiGraphicsExtractor guiGraphics) {
 		synchronized (this) {
-			super.onRender(guiGraphics, mouseX, mouseY, delta);
+			super.onRender(guiGraphics);
 		}
 
 		if (graphData == null) {
@@ -152,7 +155,7 @@ public class StonksScreen extends CaribousStonksScreen {
 
 		// ListWidget background texture
 		guiGraphics.blit(
-				RenderPipelines.GUI_TEXTURED,
+				GuiPipeline.TEXTURED,
 				MENU_LIST_BACKGROUND_TEXTURE,
 				getBackgroundX(), getBackgroundY(),
 				(float) getBackgroundRight(),
@@ -164,8 +167,8 @@ public class StonksScreen extends CaribousStonksScreen {
 
 		// ListWidget separators textures - header
 		guiGraphics.blit(
-				RenderPipelines.GUI_TEXTURED,
-				Screen.INWORLD_HEADER_SEPARATOR,
+				GuiPipeline.TEXTURED,
+				INWORLD_HEADER_SEPARATOR,
 				getBackgroundX(),
 				getBackgroundY() - 2,
 				0.0F,
@@ -177,8 +180,8 @@ public class StonksScreen extends CaribousStonksScreen {
 
 		// ListWidget separators textures - footer
 		guiGraphics.blit(
-				RenderPipelines.GUI_TEXTURED,
-				Screen.INWORLD_FOOTER_SEPARATOR,
+				GuiPipeline.TEXTURED,
+				INWORLD_FOOTER_SEPARATOR,
 				getBackgroundX(),
 				getBackgroundBottom(),
 				0.0F,
@@ -190,12 +193,12 @@ public class StonksScreen extends CaribousStonksScreen {
 
 		if (itemGraphWidget != null) {
 			itemGraphWidget.updateWidgetPosition(getGraphWidgetWidth(), getGraphWidgetHeight());
-			itemGraphWidget.render(guiGraphics, mouseX, mouseY, getBackgroundX(), getBackgroundY());
+			itemGraphWidget.render(guiGraphics, getBackgroundX(), getBackgroundY());
 		}
 
 		if (itemInformationWidget != null) {
 			itemInformationWidget.updateWidgetPosition(getInformationWidgetWidth(), getInformationWidgetHeight());
-			itemInformationWidget.render(guiGraphics, mouseX, mouseY, getBackgroundWidth() / 2 + 50, getBackgroundY());
+			itemInformationWidget.render(guiGraphics, getBackgroundWidth() / 2 + 50, getBackgroundY());
 		}
 	}
 
@@ -286,7 +289,7 @@ public class StonksScreen extends CaribousStonksScreen {
 		}
 
 		@Override
-		public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+		public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor context) {
 			Component text = this.getMessage();
 			Font textRenderer = this.getFont();
 

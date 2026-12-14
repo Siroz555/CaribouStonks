@@ -108,7 +108,7 @@ final class ItemSuggestionsWidget extends AbstractWidget {
 	}
 
 	@Override
-	public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+	public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
 		if (suggestions.isEmpty()) return;
 
 		graphics.nextStratum(); // passe au-dessus, merci NeoForge
@@ -121,6 +121,8 @@ final class ItemSuggestionsWidget extends AbstractWidget {
 		for (int i = 0; i < suggestions.size(); i++) {
 			Suggestion suggestion = suggestions.get(i);
 			int rowY = y + i * ROW_HEIGHT;
+			int mouseX = graphics.mouseX();
+			int mouseY = graphics.mouseY();
 
 			boolean hovered = mouseX >= x && mouseX < x + this.width && mouseY >= rowY && mouseY < rowY + ROW_HEIGHT;
 			if (hovered || i == highlighted) {

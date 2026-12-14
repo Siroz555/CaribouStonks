@@ -7,9 +7,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 public class HideStatusEffectsFeature extends Feature {
 
 	public HideStatusEffectsFeature() {
-		HudElementRegistry.replaceElement(VanillaHudElements.MOB_EFFECTS,
-				hud -> isEnabled() ? (_, _) -> {} : hud
-		);
+		HudElementRegistry.replaceElement(VanillaHudElements.MOB_EFFECTS, hud -> this.isEnabled() ? (_) -> {} : hud);
 	}
 
 	@Override

@@ -7,13 +7,13 @@ import fr.siroz.cariboustonks.platform.mixin.accessors.AbstractContainerScreenAc
 import java.time.Duration;
 import java.util.concurrent.TimeUnit;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.item.ItemStack;
@@ -41,10 +41,10 @@ final class NavigationButton extends AbstractWidget {
 	}
 
 	@Override
-	public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+	public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
 		updatePosition();
 
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, NavigationTabs.sprite(index, false),
+		graphics.blitSprite(GuiPipeline.TEXTURED, NavigationTabs.sprite(index, false),
 				this.getX(), this.getY(),
 				this.width, this.height,
 				ARGB.color(currentAlpha(), -1)

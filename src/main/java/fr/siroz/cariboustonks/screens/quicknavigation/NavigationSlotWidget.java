@@ -5,11 +5,11 @@ import fr.siroz.cariboustonks.features.ui.navigation.NavigationTabs;
 import java.time.Duration;
 import java.util.function.IntConsumer;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.item.ItemStack;
@@ -43,10 +43,10 @@ final class NavigationSlotWidget extends AbstractWidget {
 	}
 
 	@Override
-	public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		int alpha = empty && !selected && !isHoveredOrFocused() ? ALPHA_EMPTY : ALPHA_FILLED;
+	public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
+		int alpha = empty && !selected && !isHovered() && !isFocused() ? ALPHA_EMPTY : ALPHA_FILLED;
 
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, NavigationTabs.sprite(index, selected),
+		graphics.blitSprite(GuiPipeline.TEXTURED, NavigationTabs.sprite(index, selected),
 				this.getX(), this.getY(),
 				this.width, this.height,
 				ARGB.color(alpha, -1)

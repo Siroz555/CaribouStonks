@@ -34,8 +34,8 @@ import net.fabricmc.fabric.api.client.rendering.v1.FeatureRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.SubmitRenderPhase;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -109,7 +109,7 @@ public final class CaribouWorldRenderer {
 		worldRenderer.end();
 	}
 
-	private static void dispatchSubmits(LevelRenderContext context) {
+	private static void dispatchSubmits(LevelSubmitContext context) {
 		worldRenderer.dispatch(context.levelState().cameraRenderState, context.submitNodeCollector());
 	}
 

@@ -64,8 +64,8 @@ public class ReminderScreen extends CaribousStonksScreen {
     }
 
     @Override
-    public void onRender(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
-        super.onRender(guiGraphics, mouseX, mouseY, delta);
+    public void onRender(GuiGraphicsExtractor guiGraphics) {
+        super.onRender(guiGraphics);
 		guiGraphics.centeredText(this.font, title, this.width / 2, 8, Colors.WHITE.asInt());
     }
 

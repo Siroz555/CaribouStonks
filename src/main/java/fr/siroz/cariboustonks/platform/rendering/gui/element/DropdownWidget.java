@@ -64,15 +64,15 @@ public class DropdownWidget<T> extends AbstractContainerWidget {
 	}
 
 	@Override
-	protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-		dropdownList.visible = open;
-		dropdownList.extractRenderState(context, mouseX, mouseY, delta);
+	protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor context) {
+		dropdownList.setVisible(open);
+		dropdownList.extractRenderState(context);
 
 		context.fill(getX(), getY(), getRight(), getY() + HEADER_HEIGHT + 1, BACKGROUND_COLOR);
 		GuiRenderer.submitBorder(context, getX(), getY(), getWidth(), HEADER_HEIGHT + 1, -1);
 		context.text(CLIENT.font, ">", getX() + 4, getY() + 6, Colors.WHITE.asInt(), true);
 		context.text(CLIENT.font, selected.toString(), getX() + 12, getY() + 6, Colors.WHITE.asInt(), true);
-		if (isMouseOver(mouseX, mouseY)) {
+		if (isMouseOver(context.mouseX(), context.mouseY())) {
 			context.requestCursor(CursorTypes.POINTING_HAND);
 		}
 	}
@@ -186,7 +186,7 @@ public class DropdownWidget<T> extends AbstractContainerWidget {
 		}
 
 		@Override
-		protected void extractScrollbar(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY) {
+		protected void extractScrollbar(@NonNull GuiGraphicsExtractor context) {
 			if (this.scrollable()) {
 				int x1 = this.scrollBarX();
 				int heightY = this.scrollerHeight();
@@ -259,7 +259,7 @@ public class DropdownWidget<T> extends AbstractContainerWidget {
 		}
 
 		@Override
-		public void extractContent(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+		public void extractContent(@NonNull GuiGraphicsExtractor context, boolean hovered) {
 			context.textRenderer(GuiGraphicsExtractor.HoveredTextEffects.NONE).acceptScrollingWithDefaultCenter(
 					Component.literal(entry.toString()).withStyle(Style.EMPTY.withUnderlined(hovered)),
 					this.getX() + 10, this.getX() + this.getWidth(), this.getY(), this.getY() + 11

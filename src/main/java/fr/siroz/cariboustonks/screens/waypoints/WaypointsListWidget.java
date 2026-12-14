@@ -194,7 +194,7 @@ class WaypointsListWidget extends ContainerObjectSelectionList<WaypointsListWidg
 		}
 
 		@Override
-		public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+		public void extractContent(GuiGraphicsExtractor guiGraphics, boolean hovered) {
 			int x = this.getX(); //getContentX();
 			int y = this.getY(); //getContentY();
 
@@ -227,7 +227,7 @@ class WaypointsListWidget extends ContainerObjectSelectionList<WaypointsListWidg
 			deleteWidget.setPosition(deleteX, y);
 
 			for (AbstractWidget child : children) {
-				child.extractRenderState(guiGraphics, mouseX, mouseY, deltaTicks);
+				child.extractRenderState(guiGraphics);
 			}
 		}
 

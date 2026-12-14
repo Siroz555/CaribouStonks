@@ -8,6 +8,7 @@
   "client": [
     "AbstractContainerMenuMixin",
     "AbstractContainerScreenMixin",
+    "AbstractSignEditScreenMixin",
     "CameraMixin",
     "ChatComponentMixin",
     "ChatListenerMixin",
@@ -35,7 +36,7 @@
     "RenderPipelinesMixin",
     "ScreenEffectRendererMixin",
     "ScreenMixin",
-    "SignEditScreenMixin",
+    "SlotWidgetMixin",
     "TitleScreenMixin",
     "TutorialMixin",
     "accessors.AbstractContainerScreenAccessor",
@@ -48,6 +49,7 @@
     "accessors.DustParticleOptionsAccessor",
     "accessors.EditBoxAccessor",
     "accessors.FrustumAccessor",
+    "accessors.GuiGraphicsExtractorAccessor",
     "accessors.PlayerTabOverlayAccessor"
   ],
   "injectors": {

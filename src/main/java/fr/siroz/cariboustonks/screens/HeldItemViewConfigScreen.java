@@ -157,7 +157,7 @@ public final class HeldItemViewConfigScreen extends CaribousStonksScreen {
 	}
 
 	@Override
-	public void extractBackground(@NonNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float deltaTicks) {
+	public void extractBackground(@NonNull GuiGraphicsExtractor guiGraphics) {
 		ScreenRectangle dimensions = getEffectiveDimensions(this.width, this.height);
 
 		// SIROZ-NOTE: Je me suis pas apercu que ça crash en 26.1+ -_-

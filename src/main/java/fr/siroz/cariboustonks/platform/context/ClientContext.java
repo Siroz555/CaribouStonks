@@ -22,6 +22,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.multiplayer.chat.ChatListener;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.sounds.SoundEvent;
@@ -131,8 +132,8 @@ public final class ClientContext {
 	 *
 	 * @param sound the sound
 	 */
-	public static void playSound(@NonNull SoundEvent sound) {
-		CLIENT.getSoundManager().play(SimpleSoundInstance.forUI(sound, 1.0F));
+	public static void playSound(@NonNull Holder<SoundEvent> sound) {
+		CLIENT.getSoundManager().play(SimpleSoundInstance.forUI(sound, 1.0F, 1.0F));
 	}
 
 	/**

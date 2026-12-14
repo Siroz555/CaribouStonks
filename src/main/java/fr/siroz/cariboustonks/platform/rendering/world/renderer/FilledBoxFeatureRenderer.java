@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import fr.siroz.cariboustonks.platform.rendering.CaribouRenderPipelines;
 import fr.siroz.cariboustonks.platform.rendering.world.state.FilledBoxRenderState;
 import java.util.List;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.feature.FeatureFrameContext;
 import net.minecraft.client.renderer.feature.FeatureRendererType;
 import net.minecraft.client.renderer.feature.submit.TranslucentSubmit;
@@ -22,9 +21,9 @@ public final class FilledBoxFeatureRenderer extends AbstractFeatureRenderer<Fill
 					.translate((float) -submit.camera().pos.x, (float) -submit.camera().pos.y, (float) -submit.camera().pos.z);
 
 			for (FilledBoxRenderState state : submit.states()) {
-				VertexConsumer builder = this.getVertexBuilder(
-						submit.throughBlocks() ? CaribouRenderPipelines.FILLED_THROUGH_BLOCKS : RenderPipelines.DEBUG_FILLED_BOX,
-						RenderPipelines.OIT_DEBUG_FILLED_BOX
+				VertexConsumer builder = this.getVertexBuilder(submit.throughBlocks()
+						? CaribouRenderPipelines.QUADS_THROUGH_BLOCKS
+						: CaribouRenderPipelines.QUADS
 				);
 
 				float minX = (float) state.minX();

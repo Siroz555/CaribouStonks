@@ -1,6 +1,5 @@
 package fr.siroz.cariboustonks.features.stonks;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
 import fr.siroz.cariboustonks.core.component.CommandComponent;
 import fr.siroz.cariboustonks.core.feature.Feature;
 import fr.siroz.cariboustonks.core.module.color.Colors;
@@ -16,7 +15,8 @@ import java.util.Optional;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.ChatFormatting;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
@@ -40,9 +40,9 @@ public class StonksCommandFeature extends Feature {
 						}
 						return 1;
 					});
-					builder.then(ClientCommands.argument("item", StringArgumentType.greedyString())
-							.suggests((_, suggestionsBuilder) -> SharedSuggestionProvider.suggest(this.skyBlock().getHypixelDataSource().getSkyBlockItemsIds(), suggestionsBuilder))
-							.executes(context -> handle(context.getSource(), StringArgumentType.getString(context, "item"))));
+					builder.then(ClientCommands.argument("item", StringArgument.greedyString())
+							.suggests((_, suggestionsBuilder) -> SuggestionContext.suggest(this.skyBlock().getHypixelDataSource().getSkyBlockItemsIds(), suggestionsBuilder))
+							.executes(context -> handle(context.getSource(), StringArgument.getString(context, "item"))));
 				})
 				.build());
 	}

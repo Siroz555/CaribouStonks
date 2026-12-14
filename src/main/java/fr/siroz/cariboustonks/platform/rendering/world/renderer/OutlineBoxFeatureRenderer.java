@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import fr.siroz.cariboustonks.platform.rendering.CaribouRenderPipelines;
 import fr.siroz.cariboustonks.platform.rendering.world.state.OutlineBoxRenderState;
 import java.util.List;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.feature.FeatureFrameContext;
 import net.minecraft.client.renderer.feature.FeatureRendererType;
 import net.minecraft.client.renderer.feature.submit.TranslucentSubmit;
@@ -22,9 +21,9 @@ public final class OutlineBoxFeatureRenderer extends AbstractFeatureRenderer<Out
 					.translate((float) -submit.camera().pos.x, (float) -submit.camera().pos.y, (float) -submit.camera().pos.z);
 
 			for (OutlineBoxRenderState state : submit.states()) {
-				VertexConsumer builder = this.getVertexBuilder(
-						submit.throughBlocks() ? CaribouRenderPipelines.LINES_THROUGH_BLOCKS : RenderPipelines.LINES,
-						RenderPipelines.OIT_LINES_TRANSLUCENT
+				VertexConsumer builder = this.getVertexBuilder(submit.throughBlocks()
+						? CaribouRenderPipelines.LINES_THROUGH_BLOCKS
+						: CaribouRenderPipelines.LINES
 				);
 
 				float minX = (float) state.box().minX;

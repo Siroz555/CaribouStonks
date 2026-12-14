@@ -20,11 +20,11 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.screens.LoadingDotsText;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.Identifier;
@@ -112,13 +112,13 @@ class ItemListWidget extends ObjectSelectionList<ItemListWidget.Entry> {
 	}
 
 	@Override
-	public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+	public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor guiGraphics) {
 		List<ItemSummary> itemsList = tryGet();
 		if (itemsList != items) {
 			show(itemsList);
 		}
 
-		super.extractWidgetRenderState(guiGraphics, mouseX, mouseY, delta);
+		super.extractWidgetRenderState(guiGraphics);
 	}
 
 	private void show(@Nullable List<ItemSummary> items) {
@@ -177,7 +177,7 @@ class ItemListWidget extends ObjectSelectionList<ItemListWidget.Entry> {
 		if (input.isConfirmation()) {
 			Optional<ItemEntry> itemEntry = getSelectedOptional();
 			if (itemEntry.isPresent()) {
-				ClientContext.playSound(SoundEvents.UI_BUTTON_CLICK.value());
+				ClientContext.playSound(SoundEvents.UI_BUTTON_CLICK);
 				itemEntry.get().load();
 				return true;
 			}
@@ -220,7 +220,7 @@ class ItemListWidget extends ObjectSelectionList<ItemListWidget.Entry> {
 		}
 
 		@Override
-		public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+		public void extractContent(GuiGraphicsExtractor guiGraphics, boolean hovered) {
 			String displayName = item.name();
 			String name = item.hypixelSkyBlockId();
 			Color color = Color.fromTextColor(item.color());
@@ -233,12 +233,12 @@ class ItemListWidget extends ObjectSelectionList<ItemListWidget.Entry> {
 
 			if (hovered) {
 				guiGraphics.fill(this.getContentX(), this.getContentY(), this.getContentX() + 32, this.getContentY() + 32, -1601138544);
-				int x2 = mouseX - this.getContentX();
+				int x2 = guiGraphics.mouseX() - this.getContentX();
 				if (x2 < 32) {
-					guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, ItemListWidget.HIGHLIGHTED_TEXTURE, this.getContentX(), this.getContentY(), 32, 32);
+					guiGraphics.blitSprite(GuiPipeline.TEXTURED, ItemListWidget.HIGHLIGHTED_TEXTURE, this.getContentX(), this.getContentY(), 32, 32);
 				} else {
 					guiGraphics.item(item.icon(), this.getContentX() + 7, this.getContentY() + 7);
-					guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, ItemListWidget.TEXTURE, this.getContentX(), this.getContentY(), 32, 32);
+					guiGraphics.blitSprite(GuiPipeline.TEXTURED, ItemListWidget.TEXTURE, this.getContentX(), this.getContentY(), 32, 32);
 				}
 			} else {
 				guiGraphics.item(item.icon(), this.getContentX() + 7, this.getContentY() + 7);
@@ -252,7 +252,7 @@ class ItemListWidget extends ObjectSelectionList<ItemListWidget.Entry> {
 				time = Util.getMillis();
 				return super.mouseClicked(click, doubled);
 			} else {
-				ClientContext.playSound(SoundEvents.UI_BUTTON_CLICK.value());
+				ClientContext.playSound(SoundEvents.UI_BUTTON_CLICK);
 				load();
 				return true;
 			}
@@ -283,7 +283,7 @@ class ItemListWidget extends ObjectSelectionList<ItemListWidget.Entry> {
 		}
 
 		@Override
-		public void extractContent(@NonNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+		public void extractContent(@NonNull GuiGraphicsExtractor guiGraphics, boolean hovered) {
 			if (this.client == null || ClientContext.getScreen() == null) {
 				return;
 			}

@@ -128,7 +128,7 @@ class GraphWidget extends AbstractStonksWidget {
 	}
 
 	@Override
-	public void render(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, int x, int y) {
+	public void render(GuiGraphicsExtractor guiGraphics, int x, int y) {
 		final int x1 = x + 20;
 		final int y1 = y + 25; // 20
 		final int x2 = x1 + this.width / 2;
@@ -203,7 +203,7 @@ class GraphWidget extends AbstractStonksWidget {
 		}
 
 		drawLabels(guiGraphics, x1, y1, x2, y2);
-		drawHoveredItem(guiGraphics, mouseX, mouseY);
+		drawHoveredItem(guiGraphics);
 	}
 
 	private void drawLabels(GuiGraphicsExtractor context, int x1, int y1, int x2, int y2) {
@@ -237,7 +237,7 @@ class GraphWidget extends AbstractStonksWidget {
 	}
 
 	@SuppressWarnings("ConstantConditions") // if (closestPoint != null) -> Aucune confiance
-	private void drawHoveredItem(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+	private void drawHoveredItem(GuiGraphicsExtractor guiGraphics) {
 		if (graphData == null || graphData.isEmpty() || graphData.size() < 3) {
 			return;
 		}
@@ -246,7 +246,8 @@ class GraphWidget extends AbstractStonksWidget {
 		int y1 = 20 + 32;
 		int x2 = x1 + this.width / 2;
 		int y2 = y1 + this.height / 2 + 31; // 32
-
+		int mouseX = guiGraphics.mouseX();
+		int mouseY = guiGraphics.mouseY();
 		if (mouseX >= x1 && mouseX <= x2 && mouseY >= y1 && mouseY <= y2) {
 			Point closestPoint = null;
 			double minDistance = Double.MAX_VALUE;
