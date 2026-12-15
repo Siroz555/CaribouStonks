@@ -66,9 +66,9 @@ public class SvenBossFeature extends Feature {
 		this.slayerManager = CaribouStonks.skyBlock().getSlayerManager();
 
 		SkyBlockEvents.SLAYER_BOSS_END_EVENT.register((_, _, _) -> this.reset());
+		NetworkEvents.PARTICLE_RECEIVED_PACKET.register(this::onParticlePacket);
 		RenderEvents.WORLD_RENDER_EVENT.register(this::onWorldRender);
 		NetworkEvents.ARMORSTAND_UPDATE_PACKET.register(this::onArmorStandUpdate);
-		NetworkEvents.PARTICLE_RECEIVED_PACKET.register(this::onParticlePacket);
 		ClientEntityEvents.ENTITY_UNLOAD.register((entity, _) -> this.chiefs.remove(entity.getId()));
 
 		this.addComponent(EntityGlowComponent.class, EntityGlowComponent.of(entity -> {
@@ -116,6 +116,10 @@ public class SvenBossFeature extends Feature {
 			chief.tick(possessing);
 		}
 
+		// Pas de target si c'est le cas.
+		// Ça ne sait jamais fait, donc au cas où
+		if (boss.isInvisible()) return;
+
 		if (!possessing) {
 			target = boss;
 			return;
@@ -126,42 +130,11 @@ public class SvenBossFeature extends Feature {
 		target = possessed != null ? possessed.entity() : null;
 	}
 
-	@EventHandler(event = "RenderEvents.WORLD_RENDER_EVENT")
-	private void onWorldRender(WorldRenderer renderer) {
-		if (target == null || !isEnabled()) return;
-
-		Vec3 center = target.position().add(0, target.getBbHeight() / 2D, 0);
-		renderer.submitLineFromCursor(center, Color.fromAwtColor(this.config().slayer.svenBoss.alphaChiefSolverColor), 4f);
-	}
-
-	@EventHandler(event = "NetworkEvents.ARMORSTAND_UPDATE_PACKET")
-	private void onArmorStandUpdate(@NonNull ArmorStand armorStand, boolean equipment) {
-		if (equipment || !armorStand.hasCustomName() || !isEnabled()) return;
-
-		ChiefType type = ChiefType.fromName(armorStand.getName().getString());
-		if (type == null || hasChief(type)) return; // Un seul chief par type et par combat
-
-		// Nom de chief + ArmorStand "<user>'s SLAYER BOSS".
-		// Comme pour la détection du boss dans le SlayerManager.
-
-		List<Entity> neighbours = WorldContext.getEntities(
-				armorStand,
-				armorStand.getBoundingBox().inflate(0.1D, 1.5D, 0.1D),
-				e -> e instanceof ArmorStand && e.hasCustomName()
-		);
-		if (!isOwnedByPlayer(neighbours)) return;
-
-		Entity body = findBody(armorStand);
-		if (body != null) {
-			chiefs.put(body.getId(), new AlphaChief(body, type));
-		}
-	}
-
 	@EventHandler(event = "NetworkEvents.PARTICLE_RECEIVED_PACKET")
 	private void onParticlePacket(ClientboundLevelParticlesPacket packet) {
 		if (!possessing) return;
 		if (!packet.getParticle().getType().equals(ParticleTypes.SOUL)) return;
-		if (packet.getCount() != 2) return; // Des fois 3, mais je ne sais pas, marre de test
+		if (packet.getCount() != 2 && packet.getCount() != 3) return;
 
 		AlphaChief closest = null;
 		double best = SOUL_PARTICLE_RADIUS_SQR;
@@ -184,11 +157,44 @@ public class SvenBossFeature extends Feature {
 		}
 	}
 
+	@EventHandler(event = "RenderEvents.WORLD_RENDER_EVENT")
+	private void onWorldRender(WorldRenderer renderer) {
+		if (target == null || !isEnabled()) return;
+
+		Vec3 center = target.position().add(0, target.getBbHeight() / 2D, 0);
+		renderer.submitLineFromCursor(center, Color.fromAwtColor(this.config().slayer.svenBoss.alphaChiefSolverColor), 4f);
+	}
+
+	@EventHandler(event = "NetworkEvents.ARMORSTAND_UPDATE_PACKET")
+	private void onArmorStandUpdate(@NonNull ArmorStand armorStand, boolean equipment) {
+		// Pas d'ArmorStand type equipment, sans custom name ou invisible
+		if (equipment || !armorStand.hasCustomName() || armorStand.isInvisible() || !isEnabled()) return;
+
+		ChiefType type = ChiefType.fromName(armorStand.getName().getString());
+		if (type == null || hasChief(type)) return; // Un seul chief par type et par combat
+
+		// Nom de chief + ArmorStand "<user>'s SLAYER BOSS".
+		// Comme pour la détection du boss dans le SlayerManager.
+
+		List<Entity> neighbours = WorldContext.getEntities(
+				armorStand,
+				armorStand.getBoundingBox().inflate(0.1D, 1.5D, 0.1D),
+				e -> e instanceof ArmorStand && e.hasCustomName()
+		);
+		if (!isOwnedByPlayer(neighbours)) return;
+
+		Entity body = findBody(armorStand);
+		if (body != null) {
+			chiefs.put(body.getId(), new AlphaChief(body, type));
+		}
+	}
+
 	/**
 	 * Pendant une possession, le nametag du boss (visible) flotte au-dessus du chief possédé.
 	 * Le chief non étourdi le plus proche à l'horizontale reçoit une preuve à chaque tick.
 	 */
 	private void creditChiefNearBoss(@NonNull Entity boss) {
+		// Si le Boss est invisible cette méthode n'est jamais call (onClientTick).
 		ArmorStand nameTag = slayerManager.getBossArmorStand();
 		Vec3 anchor = (nameTag != null ? nameTag : boss).position();
 
@@ -246,10 +252,16 @@ public class SvenBossFeature extends Feature {
 	@Nullable
 	private Entity findBody(@NonNull ArmorStand nameTag) {
 		Entity boss = slayerManager.getBossEntity();
+
+		// Empêche au cas où si le boss est invisible de continuer,
+		// mais onArmorStandUpdate l'empêche déjà, donc...
+		if (boss != null && boss.isInvisible()) return null;
+
+		// Le Predicate s'assure absolument que X est en vie, visible, différent du boss, et non déjà traité
 		return WorldContext.getEntities(
 						nameTag,
 						nameTag.getBoundingBox().inflate(0D, 1.5D, 0D),
-						e -> e instanceof Mob && e.isAlive() && e != boss && !chiefs.containsKey(e.getId())
+						e -> e instanceof Mob && e.isAlive() && !e.isInvisible() && e != boss && !chiefs.containsKey(e.getId())
 				).stream()
 				.min(Comparator.comparingDouble(nameTag::distanceToSqr))
 				.orElse(null);
