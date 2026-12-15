@@ -5,7 +5,7 @@
 Hypixel SkyBlock Mod • Bazaar & Auction prices, Price history charts, Vanilla Tweaks, and a ton of QoL features!
 Lightweight and efficient.
 
-**✅ Supported Minecraft Versions**: **26.3**, **26.2** & **26.1.x**
+**✅ Supported Minecraft Versions**: **26.4**, **26.3** & **26.2**
 
 ## Installation
 
@@ -358,9 +358,9 @@ The structure and organization still need a few tweaks before it's "officially o
 
 | Version             |                   Status | Notes                      |
 |---------------------|-------------------------:|----------------------------|
-| **26.3**            |           ✅ **Current** | Latest                     |
-| **26.2**            |           ✅ **Current** | Maintained                 |
-| **26.1.x**          |        ⚠️ **Deprecated** | Maintained                 |
+| **26.4**            |           ✅ **Current** | Latest                     |
+| **26.3**            |           ✅ **Current** | Maintained                     |
+| **26.2**            |           ✅⚠️ **Deprecated** | Maintained                 |
 
 ---
 
