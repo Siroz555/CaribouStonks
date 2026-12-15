@@ -10,6 +10,7 @@ import fr.siroz.cariboustonks.util.ItemUtil;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
@@ -19,9 +20,9 @@ public class BazaarOrderTrackerFeature extends Feature {
 	private static final MatcherTrait TRAIT = MatcherTrait.pattern(TITLE_PATTERN);
 
 	private static final Pattern FILLED_PATTERN = Pattern.compile("Filled: \\S+ \\(?([\\d.]+)%\\)?!?");
+	private static final Pattern CLAIM_PATTERN = Pattern.compile("^(?:Shift )?(?:Left-click|Click) to claim");
 
 	private static final String EXPIRING_PREFIX = "Expires in";
-	private static final String CLAIM_FILLED = "Click to claim!";
 	private static final String FILLED_PREFIX = "Filled:";
 	private static final String EXPIRED = "Expired!";
 
@@ -54,11 +55,10 @@ public class BazaarOrderTrackerFeature extends Feature {
 		double filled = -1;
 		boolean expired = false;
 		boolean expiring = false;
-		String lastLine = "";
+		boolean claimable = false;
 
 		for (Component line : lines) {
 			String text = line.getString();
-			lastLine = text;
 
 			if (text.startsWith(FILLED_PREFIX)) {
 				Matcher filledMatcher = FILLED_PATTERN.matcher(text);
@@ -72,11 +72,13 @@ public class BazaarOrderTrackerFeature extends Feature {
 				expired = true;
 			} else if (text.startsWith(EXPIRING_PREFIX)) {
 				expiring = true;
+			} else if (CLAIM_PATTERN.matcher(text).find()) {
+				claimable = true;
 			}
 		}
 
 		// Priorité = rempli + à réclamer > expiré > expirant
-		if (filled >= 0 && CLAIM_FILLED.equals(lastLine)) {
+		if (filled >= 0 && claimable) {
 			return filled >= 100 ? LABEL_DONE : LABEL_PARTIAL;
 		}
 		if (expired) return LABEL_EXPIRED;
@@ -86,6 +88,6 @@ public class BazaarOrderTrackerFeature extends Feature {
 	}
 
 	private static SlotLabel icon(String symbol, int color) {
-		return SlotLabel.of(Component.literal(symbol).withColor(color), SlotLabel.Position.TOP_LEFT);
+		return SlotLabel.of(Component.literal(symbol).withColor(color).withStyle(ChatFormatting.BOLD), SlotLabel.Position.TOP_LEFT);
 	}
 }
