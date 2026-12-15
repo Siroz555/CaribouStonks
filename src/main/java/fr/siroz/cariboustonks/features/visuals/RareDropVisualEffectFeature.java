@@ -24,7 +24,7 @@ import org.jspecify.annotations.Nullable;
 public class RareDropVisualEffectFeature extends Feature {
 
 	private static final Pattern RARE_DROP_PATTERN = Pattern.compile(
-			"^(?!.*:)(?:RARE|VERY RARE|CRAZY RARE|INSANE) DROP!\\s+\\(?(?<item>.+?)\\)?(?:\\s+\\(\\+\\d+%? [" + SkyBlockConstants.MAGIC_FIND_ICON_LEGACY + SkyBlockConstants.MAGIC_FIND_ICON + "] Magic Find\\))?$"
+			"^(?!.*:)(?:RARE|VERY RARE|CRAZY RARE|INSANE) DROP!\\s+\\(?(?<item>.+?)\\)?(?:\\s+\\(\\+\\d+%? ?[" + SkyBlockConstants.MAGIC_FIND_ICON_LEGACY + SkyBlockConstants.MAGIC_FIND_ICON + "] Magic Find\\))?$"
 	);
 	private static final Map<String, String> RARE_DROP_ITEMS = new HashMap<>();
 

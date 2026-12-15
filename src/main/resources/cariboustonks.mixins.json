@@ -32,7 +32,6 @@
     "PauseScreenMixin",
     "PingDebugMonitorMixin",
     "PlayerTabOverlayMixin",
-    "RenderPipelinesMixin",
     "ScreenEffectRendererMixin",
     "ScreenMixin",
     "SignEditScreenMixin",
